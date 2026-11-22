@@ -1,0 +1,116 @@
+[
+  {
+    "scene": "Pertandingan bola basket wanita berlangsung",
+    "phase": "attack",
+    "players_visible": 8,
+    "ball_visible": false,
+    "likely_event": "pass",
+    "confidence": 0.5,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 3092,
+      "cost_usd": 0,
+      "latency_s": 15.17
+    },
+    "_frame": "000001.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball game in progress, players transitioning up the court.",
+    "phase": "transition",
+    "players_visible": 9,
+    "ball_visible": false,
+    "likely_event": "none",
+    "confidence": 0.4,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2689,
+      "cost_usd": 0,
+      "latency_s": 11.495
+    },
+    "_frame": "000138.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "Basketball game in progress, players positioning on court",
+    "phase": "attack",
+    "players_visible": 9,
+    "ball_visible": false,
+    "likely_event": "pass",
+    "confidence": 0.5,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2541,
+      "cost_usd": 0,
+      "latency_s": 10.973
+    },
+    "_frame": "000275.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "Women's basketball game, player in blue dribbling against yellow defense.",
+    "phase": "attack",
+    "players_visible": 10,
+    "ball_visible": true,
+    "likely_event": "dribble",
+    "confidence": 0.85,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2093,
+      "cost_usd": 0,
+      "latency_s": 6.942
+    },
+    "_frame": "000412.jpg",
+    "_gt_players": 10,
+    "_ok_exact": true,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "Women's basketball match, blue team attacking",
+    "phase": "attack",
+    "players_visible": 10,
+    "ball_visible": true,
+    "likely_event": "dribble",
+    "confidence": 0.85,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2296,
+      "cost_usd": 0,
+      "latency_s": 9.081
+    },
+    "_frame": "000549.jpg",
+    "_gt_players": 10,
+    "_ok_exact": true,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "Basketball game in transition phase offense",
+    "phase": "transition",
+    "players_visible": 9,
+    "ball_visible": true,
+    "likely_event": "dribble",
+    "confidence": 0.95,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2854,
+      "cost_usd": 0,
+      "latency_s": 10.833
+    },
+    "_frame": "000686.jpg",
+    "_gt_players": 9,
+    "_ok_exact": true,
+    "_ok_tol1": true
+  }
+]

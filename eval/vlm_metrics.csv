@@ -1,0 +1,8 @@
+metrik,nilai
+frame evaluated,6
+akurasi players_visible (exact),0.5
+akurasi players_visible (±1),0.8333
+valid JSON rate,1.0
+total token,15565
+biaya USD,0
+rata-rata latency s,10.749

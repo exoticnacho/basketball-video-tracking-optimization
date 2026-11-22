@@ -1,8 +1,7 @@
-Analisis frame ini dari pertandingan olahraga. Kembalikan HANYA JSON valid dengan
-struktur berikut, tanpa teks tambahan:
+Analisis frame pertandingan olahraga ini. Kembalikan HANYA JSON valid dengan struktur berikut, tanpa teks tambahan dan tanpa markdown:
 
 {
-  "scene": "deskripsi singkat situasi",
+  "scene": "deskripsi singkat situasi (maksimal 12 kata)",
   "phase": "attack | defense | transition | set_piece | idle",
   "players_visible": <integer>,
   "ball_visible": true | false,
@@ -10,7 +9,10 @@ struktur berikut, tanpa teks tambahan:
   "confidence": <float 0-1>
 }
 
-Aturan:
-- Jangan menebak identitas pemain.
+Aturan penting:
+- players_visible = jumlah ATLET yang berada di area lapangan dan memakai seragam tim. JANGAN hitung penonton, wasit, pelatih, atau orang di tribun.
+- Kalau ragu, tetap berikan angka terbaikmu.
+- Jangan menebak identitas pemain atau nama tim.
 - Kalau bola tidak terlihat jelas, set ball_visible=false.
 - confidence mencerminkan seberapa yakin kamu dengan likely_event.
+- Kembalikan JSON saja, tanpa penjelasan di luar JSON.

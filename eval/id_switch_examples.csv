@@ -1,0 +1,51 @@
+frame,gt_id,tracker_id_lama,tracker_id_baru,penyebab,tetangga_dekat,max_iou_dengan_pemain_lain
+4,6,10,11,oklusi,1,0.236
+5,5,4,1,pergerakan cepat,1,0.0
+7,6,11,25,pergerakan cepat,1,0.118
+11,5,1,25,oklusi,1,0.161
+12,5,25,11,oklusi,1,0.378
+12,6,25,11,oklusi,1,0.378
+14,5,11,25,oklusi,1,0.395
+14,6,11,25,oklusi,1,0.395
+14,9,3,1,pergerakan cepat,0,0.0
+16,9,1,37,pergerakan cepat,0,0.0
+17,5,25,11,blob berdekatan,2,0.099
+18,5,11,1,blob berdekatan,2,0.123
+18,7,11,6,pergerakan cepat,1,0.123
+19,5,1,11,oklusi,2,0.153
+19,7,6,11,oklusi,1,0.153
+19,8,6,11,pergerakan cepat,0,0.08
+22,8,11,37,pergerakan cepat,0,0.063
+23,5,11,1,pergerakan cepat,0,0.0
+26,6,25,1,oklusi,1,0.199
+27,5,1,10,pergerakan cepat,0,0.0
+30,0,2,1,pergerakan cepat,0,0.0
+30,6,1,25,oklusi,1,0.16
+31,0,1,2,pergerakan cepat,0,0.0
+32,5,10,71,pergerakan cepat,0,0.0
+33,6,25,4,pergerakan cepat,1,0.143
+35,2,9,5,oklusi,1,0.248
+38,5,71,10,pergerakan cepat,0,0.0
+39,5,10,71,pergerakan cepat,0,0.0
+43,2,5,104,pergerakan cepat,1,0.061
+44,1,1,2,oklusi,2,0.168
+45,1,2,37,oklusi,2,0.284
+45,2,104,4,pergerakan cepat,1,0.06
+45,3,5,37,pergerakan cepat,1,0.111
+46,0,2,37,oklusi,0,0.169
+46,2,4,5,pergerakan cepat,1,0.053
+46,3,37,5,pergerakan cepat,1,0.102
+47,0,37,2,oklusi,1,0.219
+47,2,5,114,pergerakan cepat,1,0.075
+48,1,37,2,oklusi,2,0.368
+48,8,37,5,oklusi,2,0.31
+48,9,37,2,oklusi,2,0.368
+49,0,2,4,oklusi,1,0.249
+49,1,2,4,oklusi,3,0.296
+49,9,2,5,oklusi,2,0.296
+50,0,4,2,oklusi,1,0.348
+50,1,4,2,oklusi,3,0.348
+50,8,5,1,oklusi,3,0.214
+50,9,5,1,blob berdekatan,2,0.126
+51,0,2,126,oklusi,1,0.337
+51,1,2,126,oklusi,3,0.337

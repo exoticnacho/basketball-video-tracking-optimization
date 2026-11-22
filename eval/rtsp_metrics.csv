@@ -1,0 +1,2 @@
+server,url,fase_normal_frame,waktu_pulih_detik,status
+MediaMTX lokal,rtsp://127.0.0.1:8554/live,284,3.84,pulih

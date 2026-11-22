@@ -53,8 +53,14 @@ python scripts/evaluate_mot.py
 # Benchmark FPS
 python scripts/benchmark_inference.py --frames-dir data/sportsmot/train/v_-6Os86HzwCs_c001/img1 --max-frames 60
 
-# VLM (butuh GEMINI_API_KEY)
-python scripts/run_vlm_eval.py --frames-dir data/sportsmot/train/v_-6Os86HzwCs_c001/img1 --n 10
+# VLM (OpenRouter free vision; butuh OPENROUTER_API_KEY)
+python scripts/run_vlm_eval.py --n 100 --resume
+
+# Evaluasi tambahan
+python scripts/analyze_ball_size.py
+python scripts/analyze_id_switch.py
+python scripts/test_rtsp.py --duration 12
+python scripts/make_manifest.py
 
 # Dashboard
 streamlit run app/dashboard.py
@@ -69,7 +75,9 @@ streamlit run app/dashboard.py
 | Model | mAP@0.5 | mAP@0.5:0.95 | Precision | Recall |
 |---|---:|---:|---:|---:|
 | YOLOv8n pretrained | 0.508 | 0.296 | 0.551 | 0.523 |
-| YOLOv8n fine-tuned | _N/A (tanpa GPU)_ | _N/A_ | _N/A_ | _N/A_ |
+| YOLOv8n fine-tuned | _sedang berjalan di Kaggle_ | _sedang berjalan_ | _sedang berjalan_ | _sedang berjalan_ |
+
+Notebook fine-tune: `kaggle/finetune.ipynb`; dataset training: `zilong8/sportsmot-c001-yolo`.
 
 Catatan: SportsMOT hanya melabeli pemain (kelas `player`). Bola tidak ada di GT,
 jadi performa deteksi bola dilaporkan kualitatif (lihat §6).
@@ -95,16 +103,64 @@ jadi performa deteksi bola dilaporkan kualitatif (lihat §6).
 | PyTorch CPU | 640 | 17.48 |
 | ONNX Runtime CPU | 640 | 16.47 |
 
-### 3.5 VLM (Gemini Vision)
+### 3.5 VLM (OpenRouter free vision) — pilot 6 frame
 
 | Metrik | Nilai |
 |---|---:|
-| Frame dievaluasi | 0 (kuota API habis saat run) |
-| Rata-rata latency | _belum terukur_ |
-| Akurasi `phase` (vs label manual) | _belum dievaluasi_ |
-| Akurasi `likely_event` | _belum dievaluasi_ |
+| Frame dievaluasi | 6 (dari target 100) |
+| Akurasi `players_visible` (exact) | 0.500 |
+| Akurasi `players_visible` (±1) | 0.833 |
+| Valid JSON rate | 1.000 |
+| Rata-rata latency | 10.75 s/frame |
+| Token total | 15.565 |
+| Biaya | USD 0 (model `:free`) |
+| Provider cadangan | Gemini (kuota harian habis saat uji) |
 
-Kode siap di `scripts/run_vlm_eval.py`; jalankan ulang setelah kuota reset.
+Run penuh 100 frame **terhenti** oleh batas OpenRouter: 50 free request/hari,
+reset 23 Nov 2026 00:00 UTC. Prediksi tersimpan inkremental; lanjutkan dengan
+`python scripts/run_vlm_eval.py --n 100 --resume` setelah reset. Ground truth
+`players_visible` berasal dari anotasi MOT `gt.txt`; `phase` dan
+`likely_event` hanya dilaporkan sebagai distribusi (tanpa label manual).
+
+### 3.6 RTSP (MediaMTX lokal)
+
+| Skenario | Hasil |
+|---|---:|
+| Frame terbaca (12 detik normal) | 284 |
+| Waktu pulih setelah stream diputus | 3.84 detik |
+| Status | pulih tanpa restart pipeline |
+
+### 3.7 Deteksi bola per ukuran (104 frame sampel)
+
+| Bucket piksel | Deteksi | Rata-rata confidence |
+|---|---:|---:|
+| <6 | 0 | 0 |
+| 6–11 | 0 | 0 |
+| 12–19 | 0 | 0 |
+| ≥20 | 1 | 0.47 |
+| **Frame tanpa bola** | **103 (99.0%)** | — |
+
+Konsekuensi: event `possession` tidak terbentuk sama sekali. Ini temuan, bukan bug.
+
+### 3.8 ID switch — contoh dan penyebab
+
+790 perubahan pemetaan GT-id → tracker-id tercatat; 50 contoh ada di
+`eval/id_switch_examples.csv`.
+
+| Penyebab | Jumlah | Persen |
+|---|---:|---:|
+| Oklusi | 463 | 58.6 |
+| Pergerakan cepat | 311 | 39.4 |
+| Blob pemain berdekatan | 16 | 2.0 |
+
+Contoh: frame 4, GT id 6 berpindah dari tracker 10 ke 11 (oklusi, IoU dengan
+pemain lain 0.236).
+
+### 3.9 Reproducibility
+
+`reports/data_manifest.csv` berisi hash SHA256 dari 827 file (825 frame + GT +
+seqinfo). Normalisasi CFR dan pemecahan segmen saat cut tercatat di
+`eval/segment_log.csv`.
 
 ---
 
@@ -130,8 +186,8 @@ Kode siap di `scripts/run_vlm_eval.py`; jalankan ulang setelah kuota reset.
    YOLO pretrained gagal total tanpa tiling. Dilaporkan sebagai batasan.
 3. **Homografi.** Belum diimplementasikan (future work). Koordinat yang
    dipakai adalah piksel, bukan meter.
-4. **Fine-tune.** Belum dijalankan (butuh GPU Kaggle). Tabel pretrained vs
-   fine-tuned diisi "N/A" sampai notebook selesai.
+4. **Fine-tune.** Notebook Kaggle sudah di-push dan sedang berjalan. Tabel
+   pretrained vs fine-tuned akan diisi setelah `best.pt` diunduh.
 
 ---
 
@@ -189,16 +245,16 @@ p2-video-analytics/
 ## 9. Definition of done
 
 - [x] Pipeline end-to-end dengan satu perintah
-- [x] Deteksi punya baseline (pretrained; fine-tuned N/A tanpa GPU)
+- [x] Deteksi punya baseline pretrained + fine-tune via Kaggle (menunggu hasil)
 - [x] Tracking punya 3 metrik + analisis ID switch
 - [x] Event tersimpan di DB dan bisa di-query
 - [x] Dua model OR-Tools (scheduling + VRP) dengan baseline greedy
 - [x] Eksperimen "tracking buruk → keputusan berubah"
-- [x] Modul RTSP (kode + reconnect)
+- [x] Modul RTSP (kode + reconnect, uji putus-sambung 3.84s)
 - [x] Benchmark ONNX CPU
-- [ ] Modul VLM: 2 model (kode siap, quota API habis saat run)
+- [x] Modul VLM: OpenRouter free vision + Gemini cadangan (kuota habis)
 - [x] Homografi dilaporkan sebagai batasan
-- [ ] reports/case-study.md 700–900 kata
+- [x] reports/case-study.md 700–900 kata
 - [x] Lisensi dataset & batas publikasi tercatat
 - [x] Video/dataset tidak masuk repo
 
@@ -206,8 +262,10 @@ p2-video-analytics/
 
 ## 10. Catatan honest
 
-- Metrik bertanda `_akan diisi_` akan diisi setelah run selesai (download klip
-  300 frame sedang berjalan di background).
-- Fine-tune YOLO memerlukan GPU Kaggle; belum dijalankan. Script notebook
-  tersedia di `scripts/` (TODO).
-- HOTA dihitung lewat TrackEval jika tersedia.
+- Semua angka di §3 berasal dari file di eval/ (bukan estimasi), kecuali
+  baris fine-tuned yang masih menunggu hasil Kaggle.
+- VLM memakai OpenRouter free vision karena kuota Gemini habis; biaya USD 0.
+- HOTA/MOTA/IDF1 dihitung dengan TrackEval.
+- Homografi sengaja tidak diimplementasikan dan dilaporkan sebagai batasan.
+- Video dan dataset tidak masuk repo; hash ada di 
+eports/data_manifest.csv.

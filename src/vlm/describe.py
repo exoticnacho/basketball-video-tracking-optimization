@@ -1,40 +1,124 @@
-"""VLM zero-shot: minta deskripsi terstruktur untuk satu frame.
+"""VLM zero-shot: deskripsi terstruktur untuk satu frame.
 
-Prompt disimpan di src/vlm/prompts/, bukan hardcode, supaya mudah diubah
-tanpa menyentuh kode.
+Provider utama: OpenRouter free vision (`nvidia/nemotron-3.5-super-vl:free`).
+Cadangan: Gemini Vision (bisa kena kuota harian). Prompt disimpan di file,
+bukan hardcode.
 """
 
 from __future__ import annotations
 
+import base64
 import json
+import os
+import time
 from pathlib import Path
 
 import cv2
-from PIL import Image
+import requests
+from dotenv import load_dotenv
 
-from src.config import gemini_api_key
+from src.config import PROJECT_ROOT
+
+load_dotenv(PROJECT_ROOT / ".env")
 
 PROMPT_PATH = Path(__file__).resolve().parent / "prompts" / "describe.txt"
-MODEL_NAME = "gemini-3.8-flash"
+OPENROUTER_MODEL = "nvidia/nemotron-3.5-super-vl:free"
+GEMINI_MODEL = "gemini-3.8-flash"
+OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 
-def describe_frame(frame, prompt_path: Path = PROMPT_PATH) -> dict:
-    """Kirim satu frame ke Gemini, kembalikan dict terstruktur."""
-    import google.generativeai as genai
+def _frame_to_b64(frame) -> str:
+    ok, buffer = cv2.imencode(".jpg", frame)
+    if not ok:
+        raise RuntimeError("gagal encode frame")
+    return base64.b64encode(buffer.tobytes()).decode("utf-8")
 
-    genai.configure(api_key=gemini_api_key())
-    model = genai.GenerativeModel(MODEL_NAME)
 
-    prompt = prompt_path.read_text(encoding="utf-8")
-    image = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
-
-    response = model.generate_content([prompt, image])
-    text = (response.text or "").strip()
-    # Bersihkan pagar markdown kalau ada.
+def _clean(text: str) -> str:
+    text = (text or "").strip()
     if text.startswith("```"):
         text = text.strip("`").split("\n", 1)[-1].rsplit("```", 1)[0].strip()
+    return text
+
+
+def describe_frame(frame, provider: str = "openrouter", verbose: bool = False) -> dict:
+    """Kirim satu frame ke VLM, kembalikan dict terstruktur + meta biaya/latency."""
+    prompt = PROMPT_PATH.read_text(encoding="utf-8")
+    b64 = _frame_to_b64(frame)
+    started = time.perf_counter()
+
+    if provider == "openrouter":
+        key = os.getenv("OPENROUTER_API_KEY", "")
+        if not key:
+            raise RuntimeError("OPENROUTER_API_KEY belum diisi di .env")
+        body = {
+            "model": OPENROUTER_MODEL,
+            "messages": [
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": prompt},
+                        {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}},
+                    ],
+                }
+            ],
+            "max_tokens": 8000,
+        }
+        # Model reasoning kadang menghabiskan seluruh token sebelum menulis jawaban;
+        # ulangi sampai ada konten (maks 3 kali).
+        text = ""
+        for attempt in range(6):
+            try:
+                response = requests.post(
+                    OPENROUTER_URL,
+                    headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                    json=body,
+                    timeout=180,
+                )
+                if response.status_code == 429:
+                    wait = [30, 60, 120, 180, 240, 300][attempt]
+                    time.sleep(wait)
+                    continue
+                response.raise_for_status()
+                data = response.json()
+                message = data["choices"][0]["message"]
+                text = _clean(message.get("content") or "")
+                if text:
+                    break
+            except (requests.RequestException, KeyError):
+                if attempt == 5:
+                    raise
+                time.sleep(30 * (attempt + 1))
+        usage = data.get("usage", {})
+        meta = {
+            "provider": "openrouter",
+            "model": OPENROUTER_MODEL,
+            "tokens": usage.get("total_tokens", 0),
+            "cost_usd": usage.get("cost", 0),
+            "latency_s": round(time.perf_counter() - started, 3),
+        }
+    elif provider == "gemini":
+        import google.generativeai as genai
+        from PIL import Image
+
+        genai.configure(api_key=os.getenv("GEMINI_API_KEY", ""))
+        model = genai.GenerativeModel(GEMINI_MODEL)
+        image = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+        response = model.generate_content([prompt, image])
+        text = _clean(response.text)
+        meta = {
+            "provider": "gemini",
+            "model": GEMINI_MODEL,
+            "tokens": None,
+            "cost_usd": 0.0,
+            "latency_s": round(time.perf_counter() - started, 3),
+        }
+    else:
+        raise ValueError(f"provider tidak dikenal: {provider}")
 
     try:
-        return json.loads(text)
+        parsed = json.loads(text)
     except json.JSONDecodeError:
-        return {"raw": text, "parse_error": True}
+        parsed = {"raw": text, "parse_error": True}
+    parsed["_meta"] = meta
+    return parsed

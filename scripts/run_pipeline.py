@@ -8,13 +8,14 @@ Pemakaian:
 from __future__ import annotations
 
 import argparse
+import csv
 from collections import Counter
 from pathlib import Path
 
 import cv2
 import numpy as np
 
-from src.config import track_config, detect_config
+from src.config import PROJECT_ROOT, track_config, detect_config
 from src.db.repository import Repository
 from src.events.extract import extract_events
 from src.io.video import frames_to_video, probe, read_frame_dir, read_frames
@@ -45,7 +46,10 @@ def main():
         meta = probe(args.video)
         fps = meta["fps"]
         width, height = meta["width"], meta["height"]
-        frames = [f for _, f in read_frames(args.video)]
+        target_fps = round(fps) if cfg_track.get("constant_frame_rate") else None
+        frames = [f for _, f in read_frames(args.video, target_fps=target_fps)]
+        if target_fps:
+            fps = float(target_fps)
     else:
         files = sorted(Path(args.frames_dir).glob("*.jpg"))
         fps = args.fps or 25.0
@@ -58,17 +62,37 @@ def main():
     frame_count = len(frames)
     print(f"frame: {frame_count}, {width}x{height} @ {fps:.2f}")
 
-    indexed = list(enumerate(frames))
+    # Segmentasi: cut/replay memecah segmen (tracker di-reset tiap segmen).
+    from src.io.segments import detect_cuts, segment_frames
 
-    # 2. Tracking
+    cuts = detect_cuts(frames) if cfg_track.get("reset_on_cut") else []
+    segments = segment_frames(frames, cuts)
+    print(f"segmen: {len(segments)} (cut di frame {cuts})")
+
+    seg_log = PROJECT_ROOT / "eval" / "segment_log.csv"
+    seg_log.parent.mkdir(parents=True, exist_ok=True)
+    with seg_log.open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["segment", "frame_start", "frame_end", "n_frames"])
+        for si, idxs in enumerate(segments):
+            w.writerow([si, idxs[0], idxs[-1], len(idxs)])
+
+    # 2. Tracking per segmen
     conf = cfg_detect.get("conf_threshold", 0.25)
-    if args.tracker == "bytetrack":
-        tracked = list(track_frames(indexed, conf=conf))
-    else:
-        from src.detect.yolo import detect_frame
+    tracked = []
+    for si, idxs in enumerate(segments):
+        seg_indexed = [(i, frames[i]) for i in idxs]
+        if args.tracker == "bytetrack":
+            seg_tracked = track_frames(seg_indexed, conf=conf)
+            # track_frames mengembalikan index lokal; petakan ke index global
+            for local_idx, detections in seg_tracked:
+                tracked.append((idxs[local_idx], detections))
+        else:
+            from src.detect.yolo import detect_frame
 
-        det_frames = [(i, detect_frame(f, conf=conf)) for i, f in indexed]
-        tracked = list(sort_track(det_frames))
+            det_frames = [(i, detect_frame(frames[i], conf=conf)) for i in idxs]
+            for global_idx, (_, detections) in zip(idxs, sort_track(det_frames)):
+                tracked.append((global_idx, detections))
 
     tracked_rows = []
     for frame_idx, detections in tracked:

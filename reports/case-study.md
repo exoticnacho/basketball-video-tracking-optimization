@@ -1,71 +1,37 @@
-# Case Study — Dari Rekaman Menjadi Keputusan
+# Case Study — Dari Rekaman Menjadi Keputusan: Menguji Rantai Penuh Video Analytics
 
 ## Masalah
 
-Kebanyakan project computer vision berhenti di "mAP bagus". Saya ingin menjawab
-pertanyaan yang lebih jauh: apakah angka mAP itu berarti apa pun bagi keputusan
-di hilir? Kalau tracker salah 20%, apakah jadwal istirahat yang dihasilkan
-optimizer masih berguna? Project ini menguji rantai penuh: video → deteksi →
-tracking → event → database → optimizer, lalu mengukur di mana rantai itu
-patah.
+Kebanyakan project computer vision berhenti di angka mAP. Saya ingin menjawab pertanyaan yang lebih jauh: apakah angka itu berarti apa pun bagi keputusan di hilir? Kalau tracker salah 20%, apakah jadwal istirahat yang dihasilkan optimizer masih bisa dipercaya? Project ini menguji rantai penuh — video → deteksi → tracking → event → database → optimizer — lalu menunjukkan di mana rantai itu patah.
 
 ## Data dan batasan
 
-Saya memakai SportsMOT (CC BY-NC 4.0): 825 frame klip basket NBA, 25 fps,
-1280×720, anotasi MOT. Video dan dataset tidak masuk repo (lisensi melarang
-redistribusi). Yang dipublikasikan hanya metrik, visualisasi turunan, dan hash.
-
-Dua batasan yang disadari sejak awal: tidak ada GPU lokal (inferensi CPU), dan
-SportsMOT hanya melabeli pemain — bola tidak ada di GT. Karena itu deteksi
-bola dievaluasi kualitatif, bukan kuantitatif.
+Saya memakai SportsMOT (CC BY-NC 4.0): 825 frame klip basket NBA, 25 fps, 1280×720, anotasi MOT. Video dan dataset tidak masuk repo karena lisensi melarang redistribusi; yang dipublikasikan hanya metrik, visualisasi turunan, dan `reports/data_manifest.csv` berisi hash SHA256 dari 827 file. Dua batasan disadari sejak awal: tidak ada GPU lokal (inferensi CPU), dan SportsMOT hanya melabeli pemain — bola tidak punya ground truth. Karena itu deteksi bola hanya bisa dianalisis secara deskriptif.
 
 ## Metode
 
-Pipeline dibagi menjadi lapis yang bisa diuji terpisah. Deteksi memakai
-YOLOv8n pretrained (baseline) dan, bila ada GPU, fine-tuned. Tracking memakai
-ByteTrack sebagai metode utama dan SORT sederhana (Kalman + Hungarian) sebagai
-pembanding. Event diekstrak menjadi occupancy zona, idle, movement, dan
-possession, lalu disimpan di SQLite dengan traceability per frame. Optimizer
-memakai OR-Tools: scheduling pemerataan menit bermain dan VRP rute kru kamera,
-keduanya dibandingkan dengan greedy.
+Pipeline dibagi menjadi lapis yang bisa diuji terpisah. Deteksi memakai YOLOv8n pretrained, dengan fine-tuning di Kaggle sebagai pembanding. Tracking memakai ByteTrack sebagai metode utama dan SORT sederhana (Kalman + Hungarian) sebagai baseline. Normalisasi CFR dan deteksi cut diterapkan sebelum tracking; tracker di-reset di setiap segmen. Event diekstrak menjadi occupancy zona, idle, movement, dan possession, lalu disimpan di SQLite dengan traceability per frame. Optimizer memakai OR-Tools: scheduling pemerataan menit bermain dan VRP rute kru kamera, keduanya dibandingkan dengan greedy. Terakhir, VLM zero-shot diuji sebagai pendekatan alternatif terhadap pipeline deteksi yang deterministik.
 
 ## Hasil
 
-Pada klip uji, YOLOv8n pretrained mencapai mAP@0.5 = 0.508. ByteTrack
-mengungguli SORT di semua metrik: HOTA 0.286 vs 0.229, MOTA −0.098 vs −0.204,
-IDF1 0.211 vs 0.148, ID switch 185 vs 224 per 1000 frame. Kedua tracker
-masih buruk karena YOLO mendeteksi penonton dan wasit yang tidak ada di GT —
-itu sumber false positive utama, bukan kegagalan asosiasi.
+Pada klip uji, YOLOv8n pretrained mencapai mAP@0.5 0.508 dan mAP@0.5:0.95 0.296. ByteTrack mengungguli SORT di semua metrik: HOTA 0.286 vs 0.229, MOTA −0.098 vs −0.204, IDF1 0.211 vs 0.148, dan ID switch 185 vs 224 per 1000 frame. Angka MOTA yang negatif bukan bug: YOLO mendeteksi penonton dan wasit yang tidak ada di GT, sehingga false positive mendominasi.
 
-OR-Tools memberi solusi optimal untuk scheduling (deviasi 0) dan memangkas
-total jarak VRP dari 353 (greedy) menjadi 211 (−40%). Benchmark inferensi:
-PyTorch CPU 17.5 FPS, ONNX Runtime CPU 16.5 FPS pada imgsz 640.
+Analisis ID switch menemukan 790 perubahan pemetaan, dengan penyebab dominan oklusi (58.6%), pergerakan cepat (39.4%), dan blob pemain berdekatan (2.0%). Deteksi bola bahkan lebih rapuh: dari 104 frame yang disampel, 103 tidak menghasilkan deteksi bola sama sekali (99.0%). Konsekuensinya langsung terlihat — tidak ada satu pun event `possession` yang terbentuk, karena event itu mensyaratkan bola terdeteksi.
+
+OR-Tools tetap memberi nilai: deviasi jadwal 0 dan total jarak VRP turun dari 353 (greedy) menjadi 211 (−40%) dengan waktu 10 detik. Benchmark inferensi CPU: PyTorch 17.5 FPS, ONNX Runtime 16.5 FPS pada imgsz 640. Uji RTSP dengan MediaMTX menunjukkan stream pulih 3.84 detik setelah diputus. VLM (OpenRouter free vision) baru sempat diuji pada 6 frame karena kuota 50 free request/hari habis; akurasi jumlah pemain 0.833 dengan toleransi ±1 dan biaya USD 0.
+
+Eksperimen sensitivitas memberi kesimpulan yang paling saya cari: ketika 30% deteksi dibuang dan ID diacak, jumlah event turun dari 120 menjadi 98 (−18%), dengan komponen `idle` turun 43%. Keputusan hilir yang bergantung pada idle jadi tidak stabil. Tracking harus berada di atas ambang tertentu sebelum optimizer dipakai.
 
 ## Kesalahan pertama
 
-Kesalahan pertama terjadi pada asumsi: saya mengira modul `track` ultralytics
-akan otomatis mereset state antar video. Tidak. State ByteTrack persisten
-antar pemanggilan, sehingga pada klip kedua ID dimulai dari angka terakhir
-klip pertama. Bug ini tidak terlihat pada smoke test (satu klip), baru muncul
-saat evaluasi dua klip. Perbaikannya: reset tracker eksplisit setelah setiap
-klip, dan test dengan dua klip berurutan.
+Kesalahan pertama terjadi sebelum baris kode tracking ditulis. Saya mengira state ByteTrack akan otomatis mereset antar video. Tidak. State-nya persisten, sehingga pada klip kedua ID mulai dari nomor terakhir klip pertama. Bug ini tidak terlihat pada smoke test satu klip; baru muncul saat evaluasi dua klip. Perbaikannya: reset tracker eksplisit setelah setiap klip, dan proses setiap segmen hasil deteksi cut secara terpisah.
 
-Kesalahan kedua: saya memakai event `Pressure` sebagai aksi bertahan pada
-P1; pola yang sama muncul di P2 — saya awalnya memakai semua deteksi person
-tanpa membedakan lapangan dan tribun. Hasilnya occupancy zona tercemar oleh
-penonton yang tidak bergerak. Perbaikannya: batasi analisis ke area lapangan
-atau terima sebagai batasan.
+Kesalahan kedua adalah mengira VLM bisa langsung dipakai. Gemini kena kuota harian dengan `retry_delay` 82621 detik (sekitar 23 jam). Saya menambahkan fallback OpenRouter vision gratis, lalu menemui masalah lain: model reasoning menghabiskan semua token sebelum menulis JSON. Perbaikannya: naikkan `max_tokens`, ulangi bila konten kosong, dan simpan prediksi inkremental supaya rate limit tidak menghanguskan hasil.
 
 ## Yang akan saya lakukan berbeda
 
-Saya akan menulis test integrasi dua klip sejak awal, dan memvalidasi bahwa
-tracker di-reset. Saya juga akan memisahkan deteksi dari tracking dalam evaluasi
-lebih awal, supaya mAP yang buruk tidak menyamar sebagai kegagalan tracking.
+Saya akan menulis test integrasi dua klip dan uji integritas data sejak awal — total event per klip, jumlah deteksi bola, dan distribusi ID. Tiga kegagalan di atas tertangkap dalam hitungan detik. Saya juga akan memisahkan evaluasi deteksi dari tracking lebih awal, supaya mAP rendah tidak menyamar sebagai kegagalan asosiasi.
 
 ## Kesimpulan
 
-Rantai ini memang patah di deteksi: YOLOv8n pretrained mendeteksi terlalu
-banyak pada klip broadcast, dan itu merambat ke tracking (MOTA negatif) dan ke
-event (occupancy tercemar). Tetapi optimizer tetap menunjukkan nilai:
-OR-Tools menemukan solusi yang greedy tidak temukan. Pelajaran yang saya
-bawa: ukur setiap lapis, jangan hanya lapis terakhir.
+Rantai ini memang patah di deteksi: over-detection merambat ke tracking (MOTA negatif) dan ke event (occupancy tercemar). Tetapi optimizer tetap menunjukkan nilai ketika datanya bersih — selisih 40% terhadap greedy tidak bisa diabaikan. Untuk pemakaian nyata, saya akan memperbaiki deteksi bola lebih dulu, baru menyentuh optimizer. Pelajarannya sederhana dan bisa dipakai ulang: ukur setiap lapis, jangan hanya lapis terakhir, dan laporkan kegagalan sebagai temuan — bukan sebagai angka yang disembunyikan di balik rata-rata.
