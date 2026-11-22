@@ -1,0 +1,17 @@
+# Konfigurasi deteksi - semua angka di sini, jangan hardcode di kode.
+model: yolov8n.pt
+inference_img_size: 1280
+conf_threshold: 0.25
+iou_threshold: 0.45
+classes:
+  0: person
+  32: sports_ball
+# Batas ukuran objek (piksel) untuk analisis deteksi bola.
+ball_min_pixels: 6
+# YOLO pretrained hanya punya kelas 'person' dan 'sports ball'; 'referee' tidak
+# ada di COCO, jadi kelas referee dilaporkan sebagai batasan.
+fine_tune:
+  base_model: yolov8n.pt
+  epochs: 10
+  imgsz: 1280
+  batch: 4

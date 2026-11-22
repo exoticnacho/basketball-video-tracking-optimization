@@ -1,0 +1,11 @@
+# Konfigurasi tracking
+tracker: bytetrack
+fallback_tracker: sort
+track_buffer: 30
+fps_source: video
+constant_frame_rate: true
+reset_on_cut: true
+min_track_length: 10
+max_occlusion_frames: 30
+# Downsampling untuk inferensi cepat pada video 4K.
+inference_width: 1280

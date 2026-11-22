@@ -1,0 +1,9 @@
+# Konfigurasi optimasi OR-Tools
+models: [scheduling, vrp]
+time_limit_seconds: 30
+compare_against: greedy
+scheduling:
+  block_minutes: 15
+  max_on_field: 11
+vrp:
+  num_vehicles: 1

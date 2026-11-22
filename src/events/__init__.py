@@ -1,0 +1,1 @@
+"""Ekstraksi event dari lintasan."""

@@ -1,0 +1,20 @@
+# Instalasi torch versi CPU (lebih kecil, tanpa CUDA):
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+# Versi akan dipin setelah instalasi pertama berhasil.
+numpy
+pandas
+opencv-python-headless
+torch
+torchvision
+ultralytics
+lap
+scipy
+shapely
+onnx
+onnxruntime
+ortools
+sqlalchemy
+python-dotenv
+streamlit
+matplotlib
+pytest

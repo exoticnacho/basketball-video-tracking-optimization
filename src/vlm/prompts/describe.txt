@@ -1,0 +1,16 @@
+Analisis frame ini dari pertandingan olahraga. Kembalikan HANYA JSON valid dengan
+struktur berikut, tanpa teks tambahan:
+
+{
+  "scene": "deskripsi singkat situasi",
+  "phase": "attack | defense | transition | set_piece | idle",
+  "players_visible": <integer>,
+  "ball_visible": true | false,
+  "likely_event": "pass | shot | dribble | tackle | none",
+  "confidence": <float 0-1>
+}
+
+Aturan:
+- Jangan menebak identitas pemain.
+- Kalau bola tidak terlihat jelas, set ball_visible=false.
+- confidence mencerminkan seberapa yakin kamu dengan likely_event.
