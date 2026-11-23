@@ -75,9 +75,9 @@ streamlit run app/dashboard.py
 | Model | mAP@0.5 | mAP@0.5:0.95 | Precision | Recall |
 |---|---:|---:|---:|---:|
 | YOLOv8n pretrained | 0.508 | 0.296 | 0.551 | 0.523 |
-| YOLOv8n fine-tuned | _sedang berjalan di Kaggle_ | _sedang berjalan_ | _sedang berjalan_ | _sedang berjalan_ |
+| YOLOv8n fine-tuned (Kaggle CPU) | 0.884 | 0.547 | 0.864 | 0.814 |
 
-Notebook fine-tune: `kaggle/finetune.ipynb`; dataset training: `zilong8/sportsmot-c001-yolo`.
+Notebook fine-tune: `kaggle/finetune.ipynb`; dataset training: `zilong8/sportsmot-c001-yolo`; model: `models/yolov8n_finetuned.pt`. Fine-tune memakai 200 frame terakhir sebagai val, 625 frame pertama sebagai train — masih satu sequence yang sama, jadi angka ini mencerminkan adaptasi adegan, bukan generalisasi lintas laga.
 
 Catatan: SportsMOT hanya melabeli pemain (kelas `player`). Bola tidak ada di GT,
 jadi performa deteksi bola dilaporkan kualitatif (lihat §6).
@@ -245,7 +245,7 @@ p2-video-analytics/
 ## 9. Definition of done
 
 - [x] Pipeline end-to-end dengan satu perintah
-- [x] Deteksi punya baseline pretrained + fine-tune via Kaggle (menunggu hasil)
+- [x] Deteksi punya baseline pretrained + fine-tune via Kaggle (mAP50 0.508 → 0.884)
 - [x] Tracking punya 3 metrik + analisis ID switch
 - [x] Event tersimpan di DB dan bisa di-query
 - [x] Dua model OR-Tools (scheduling + VRP) dengan baseline greedy

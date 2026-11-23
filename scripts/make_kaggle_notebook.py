@@ -10,7 +10,7 @@ source = """# Fine-tune YOLOv8n pada SportsMOT c001
 from ultralytics import YOLO
 import os, shutil, glob, torch
 
-inp = "/kaggle/input/sportsmot-c001-yolo"
+inp = "/kaggle/input/datasets/zilong8/sportsmot-c001-yolo"
 shutil.copytree(inp, "/kaggle/working/dataset", dirs_exist_ok=True)
 
 device = 0 if torch.cuda.is_available() else "cpu"

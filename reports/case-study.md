@@ -14,7 +14,7 @@ Pipeline dibagi menjadi lapis yang bisa diuji terpisah. Deteksi memakai YOLOv8n 
 
 ## Hasil
 
-Pada klip uji, YOLOv8n pretrained mencapai mAP@0.5 0.508 dan mAP@0.5:0.95 0.296. ByteTrack mengungguli SORT di semua metrik: HOTA 0.286 vs 0.229, MOTA −0.098 vs −0.204, IDF1 0.211 vs 0.148, dan ID switch 185 vs 224 per 1000 frame. Angka MOTA yang negatif bukan bug: YOLO mendeteksi penonton dan wasit yang tidak ada di GT, sehingga false positive mendominasi.
+Pada klip uji, YOLOv8n pretrained mencapai mAP@0.5 0.508 dan mAP@0.5:0.95 0.296. Setelah fine-tune 10 epoch di Kaggle CPU, mAP@0.5 naik menjadi 0.884 dan mAP@0.5:0.95 menjadi 0.547. Saya tidak mengklaim itu generalisasi: train dan val berasal dari sequence yang sama, jadi angka itu membuktikan adaptasi adegan, bukan kemampuan lintas laga. ByteTrack mengungguli SORT di semua metrik: HOTA 0.286 vs 0.229, MOTA −0.098 vs −0.204, IDF1 0.211 vs 0.148, dan ID switch 185 vs 224 per 1000 frame. Angka MOTA yang negatif bukan bug: YOLO mendeteksi penonton dan wasit yang tidak ada di GT, sehingga false positive mendominasi.
 
 Analisis ID switch menemukan 790 perubahan pemetaan, dengan penyebab dominan oklusi (58.6%), pergerakan cepat (39.4%), dan blob pemain berdekatan (2.0%). Deteksi bola bahkan lebih rapuh: dari 104 frame yang disampel, 103 tidak menghasilkan deteksi bola sama sekali (99.0%). Konsekuensinya langsung terlihat — tidak ada satu pun event `possession` yang terbentuk, karena event itu mensyaratkan bola terdeteksi.
 

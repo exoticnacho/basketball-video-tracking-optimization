@@ -1,11 +1,11 @@
 {
-  "id": "zilong8/finetune-yolov8n-sportsmot-cpu-v2",
-  "title": "Finetune YOLOv8n SportsMOT c001 CPU v2",
+  "id": "zilong8/finetune-yolov8n-sportsmot-cpu-v5",
+  "title": "Finetune YOLOv8n SportsMOT c001 CPU v5",
   "language": "python",
   "kernel_type": "notebook",
   "is_private": true,
   "enable_gpu": false,
-  "enable_internet": false,
+  "enable_internet": true,
   "dataset_sources": [
     "zilong8/sportsmot-c001-yolo"
   ],
