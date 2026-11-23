@@ -186,8 +186,9 @@ seqinfo). Normalisasi CFR dan pemecahan segmen saat cut tercatat di
    YOLO pretrained gagal total tanpa tiling. Dilaporkan sebagai batasan.
 3. **Homografi.** Belum diimplementasikan (future work). Koordinat yang
    dipakai adalah piksel, bukan meter.
-4. **Fine-tune.** Notebook Kaggle sudah di-push dan sedang berjalan. Tabel
-   pretrained vs fine-tuned akan diisi setelah `best.pt` diunduh.
+4. **Fine-tune.** Selesai di Kaggle CPU (10 epoch). Karena train dan val masih
+   satu sequence, kenaikan mAP@0.5 0.508 → 0.884 membuktikan adaptasi adegan,
+   bukan generalisasi lintas laga.
 
 ---
 
