@@ -1,6 +1,6 @@
 bucket_px,deteksi,rata_confidence,persen_dari_semua_deteksi
 <6,0,0,0.0
 6-11,0,0,0.0
-12-19,0,0,0.0
->=20,1,0.47,100.0
-frame_tanpa_bola,103,,99.04
+12-19,18,0.027,19.78
+>=20,73,0.038,80.22
+frame_tanpa_bola,49,,47.12

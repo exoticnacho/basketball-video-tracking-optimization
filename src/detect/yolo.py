@@ -40,13 +40,14 @@ def detect_frame(frame: np.ndarray, model=None, conf=None, iou=None, tiled: bool
         model = load_model(cfg.get("model"))
     if conf is None:
         conf = cfg.get("conf_threshold", 0.25)
+    ball_conf = cfg.get("ball_conf_threshold", 0.01)
     if iou is None:
         iou = cfg.get("iou_threshold", 0.45)
     img_size = cfg.get("inference_img_size", 1280)
 
     working, scale = _resize(frame, img_size)
     if not tiled:
-        return _run_model(model, working, frame.shape, conf, iou, scale)
+        return _run_model(model, working, frame.shape, conf, iou, scale, ball_conf=ball_conf)
 
     # Tiled inference untuk objek kecil (SAHI-like, tanpa dependensi tambahan).
     tiles = []
@@ -60,18 +61,26 @@ def detect_frame(frame: np.ndarray, model=None, conf=None, iou=None, tiled: bool
     for x, y, tile in tiles:
         if tile.size == 0:
             continue
-        tile_dets = _run_model(model, tile, frame.shape, conf, iou, scale, offset=(x, y))
+        tile_dets = _run_model(model, tile, frame.shape, conf, iou, scale, offset=(x, y), ball_conf=ball_conf)
         detections.extend(tile_dets)
     return _nms(detections, iou)
 
 
-def _run_model(model, image, original_shape, conf, iou, scale, offset=(0, 0)) -> list[dict]:
-    results = model.predict(image, conf=conf, iou=iou, verbose=False)[0]
+def _run_model(model, image, original_shape, conf, iou, scale, offset=(0, 0), ball_conf=0.01) -> list[dict]:
+    # Inference sekali pada ambang bola (lebih rendah), lalu filter person
+    # dengan ambang utama. Ini murah dan tidak perlu dua pass.
+    effective_conf = min(conf, ball_conf)
+    results = model.predict(image, conf=effective_conf, iou=iou, verbose=False)[0]
     detections = []
     oh, ow = original_shape[:2]
     for box in results.boxes:
         cls = int(box.cls[0])
         if cls not in (PERSON_CLASS, BALL_CLASS):
+            continue
+        box_conf = float(box.conf[0])
+        if cls == PERSON_CLASS and box_conf < conf:
+            continue
+        if cls == BALL_CLASS and box_conf < ball_conf:
             continue
         x1, y1, x2, y2 = [float(v) for v in box.xyxy[0].tolist()]
         # kembalikan ke koordinat frame asli
@@ -84,7 +93,7 @@ def _run_model(model, image, original_shape, conf, iou, scale, offset=(0, 0)) ->
                 "bbox": (x1, y1, x2, y2),
                 "class_id": cls,
                 "class_name": "person" if cls == PERSON_CLASS else "ball",
-                "confidence": float(box.conf[0]),
+                "confidence": box_conf,
                 "center": ((x1 + x2) / 2, (y1 + y2) / 2),
                 "width_px": x2 - x1,
                 "height_px": y2 - y1,

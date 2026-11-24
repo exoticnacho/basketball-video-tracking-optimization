@@ -114,12 +114,19 @@ ByteTrack naik dari −0.098 menjadi 0.946 (latih) dan dari −0.195 menjadi
 Sumber: `eval/mot_metrics.csv`, `eval/mot_metrics_finetuned.csv`,
 `eval/mot_metrics_c003_pretrained.csv`, `eval/mot_metrics_c003_finetuned.csv`.
 
-### 3.3 Optimasi OR-Tools (12 pemain / 9 venue, sintetis)
+### 3.3 Optimasi — dari event DB, bukan data sintetis
 
-| Model | Objektif (greedy) | Objektif (OR-Tools) | Waktu (s) | Gap |
+Sekarang optimizer benar-benar mengonsumsi event dari SQLite (sesi `ball_fix2`).
+Scheduling memakai 22 pemain dengan kelelahan tertinggi (dari event idle +
+movement), 6 blok 15 menit, maksimal 10 di lapangan. VRP memakai 8 zona
+teratas dari event occupancy sebagai venue, 2 kendaraan, kapasitas 4.
+
+| Model | Greedy | OR-Tools | Gap | Waktu OR-Tools |
 |---|---:|---:|---:|---:|
-| Scheduling (total deviasi menit) | 0 | 0 | 0.0000 / 0.0224 | 0% |
-| VRP (total jarak) | 353 | 211 | 0.0001 / 10.0234 | 40.2% |
+| Scheduling (maksimal pemulihan) | 4592 | 5576 | +21.4% | 0.05 s |
+| VRP (minimal jarak) | 4019 | 3547 | −11.7% | 0.02 s |
+
+Sumber: `eval/optimizer_from_events.csv`.
 
 ### 3.4 Benchmark inferensi (CPU)
 
@@ -164,15 +171,19 @@ folder Ollama portable dan cache model dihapus. Free space kembali ke 188,9 GB.
 
 ### 3.7 Deteksi bola per ukuran (104 frame sampel)
 
-| Bucket piksel | Deteksi | Rata-rata confidence |
+| Bucket piksel | Deteksi (setelah perbaikan) | Rata-rata confidence |
 |---|---:|---:|
 | <6 | 0 | 0 |
 | 6–11 | 0 | 0 |
-| 12–19 | 0 | 0 |
-| ≥20 | 1 | 0.47 |
-| **Frame tanpa bola** | **103 (99.0%)** | — |
+| 12–19 | 18 | 0.027 |
+| ≥20 | 73 | 0.038 |
+| **Frame tanpa bola** | **49 (47.1%)** | — |
 
-Konsekuensi: event `possession` tidak terbentuk sama sekali. Ini temuan, bukan bug.
+Sebelum perbaikan: hanya 1 deteksi dan 103/104 frame tanpa bola (99.0%).
+Setelah ambang confidence terpisah untuk bola (0.01) dan pelacakan bola
+nearest-neighbor lintas frame, deteksi naik jadi 91 deteksi dan event
+`possession` akhirnya terbentuk: **29 event** pada sesi `ball_fix2`.
+Kedua angka sengaja ditampilkan sebagai bukti perbaikan.
 
 ### 3.8 ID switch — contoh dan penyebab
 
@@ -226,20 +237,23 @@ seqinfo). Normalisasi CFR dan pemecahan segmen saat cut tercatat di
 
 ## 6. Sensitivitas: tracking buruk → keputusan berubah
 
-Eksperimen pada 200 frame pertama: baseline tracker vs tracker yang sengaja
-dirusak (drop 30% deteksi + ID diacak).
+Dua level uji:
+
+**Level event** (200 frame pertama, drop 30% deteksi + ID diacak):
 
 | Kondisi | zone_occupancy | movement | idle | total event |
 |---|---:|---:|---:|---:|
 | Baseline | 54 | 36 | 30 | 120 |
-| Degraded (drop 30% + ID acak) | 45 | 36 | 17 | 98 |
+| Degraded | 45 | 36 | 17 | 98 |
 
-Penurunan 18% jumlah event, dan komponen `idle` paling terpengaruh (−43%).
-Kesimpulan: keputusan hilir (mis. jadwal istirahat berdasarkan idle) berubah
-secara material kalau kualitas tracking turun. Pelacakan harus di atas ambang
-tertentu sebelum optimizer bisa dipercaya.
+**Level optimizer** (event dari DB yang dirusak sama):
 
----
+| Kondisi | Scheduling objektif | VRP objektif |
+|---|---:|---:|
+| Baseline | 5576 | 3547 |
+| Degraded (drop 30% + ID acak) | 4256 | 3135 |
+
+Kedua keputusan berubah secara material. Sumber: `eval/optimizer_sensitivity.csv`.
 
 ## 7. Struktur folder
 

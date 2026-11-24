@@ -111,17 +111,28 @@ def distance_events(frames, min_distance_px=50):
     return events
 
 
-def possession_events(frames, max_distance_px=80):
+def possession_events(frames, max_distance_px=80, min_ball_track_frames=3):
     """Estimasi possession: track terdekat ke bola pada setiap frame.
 
     Asumsi: bola terdeteksi; possession = track terdekat dalam radius.
-    Kalau bola tidak terdeteksi, frame dilewati.
+    Deteksi bola dari track pendek (kemungkinan false positive) dibuang.
     """
+    ball_counts: dict[int, int] = defaultdict(int)
+    for _, detections in frames:
+        for det in detections:
+            if det.get("class_name") == "ball":
+                ball_counts[det["track_id"]] += 1
+    valid_balls = {tid for tid, n in ball_counts.items() if n >= min_ball_track_frames}
+
     events = []
     current_holder = None
     start_frame = None
     for frame_idx, detections in frames:
-        ball = next((d for d in detections if d.get("class_name") == "ball"), None)
+        ball = next(
+            (d for d in detections
+             if d.get("class_name") == "ball" and d.get("track_id") in valid_balls),
+            None,
+        )
         if ball is None:
             if current_holder is not None:
                 events.append(
@@ -184,7 +195,7 @@ def possession_events(frames, max_distance_px=80):
     return events
 
 
-def extract_events(frames, width, height, fps=25.0, idle_threshold_px=8, min_idle_frames=25):
+def extract_events(frames, width, height, fps=25.0, idle_threshold_px=8, min_idle_frames=25, min_ball_track_frames=3):
     # Materialize generator once.
     collected = list(frames)
     for event in collected:
@@ -193,7 +204,7 @@ def extract_events(frames, width, height, fps=25.0, idle_threshold_px=8, min_idl
     events.extend(occupancy_events_with_size(collected, width, height))
     events.extend(idle_events(collected, threshold_px=idle_threshold_px, min_frames=min_idle_frames))
     events.extend(distance_events(collected))
-    events.extend(possession_events(collected))
+    events.extend(possession_events(collected, min_ball_track_frames=min_ball_track_frames))
     # isi durasi detik untuk occupancy
     for event in events:
         if event["event_type"] == "zone_occupancy" and event["payload"].get("seconds") is None:
