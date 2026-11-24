@@ -44,6 +44,7 @@ def main():
     parser.add_argument("--provider", default="openrouter", choices=["openrouter", "gemini"])
     parser.add_argument("--stride", type=int, default=None)
     parser.add_argument("--resume", action="store_true", help="lanjut dari prediksi yang sudah ada")
+    parser.add_argument("--mixed", action="store_true", help="selang-seling OpenRouter dan Ollama")
     args = parser.parse_args()
 
     out = PROJECT_ROOT / "eval"
@@ -67,7 +68,10 @@ def main():
         frame_idx = int(path.stem)
         gt = gt_counts.get(frame_idx, 0)
         image = cv2.imread(str(path))
-        pred = describe_frame(image, provider=args.provider)
+        provider = args.provider
+        if args.mixed:
+            provider = "openrouter" if len(predictions) % 2 == 0 else "ollama"
+        pred = describe_frame(image, provider=provider)
         pred["_frame"] = path.name
         pred["_gt_players"] = gt
         pred["_ok_exact"] = pred.get("players_visible") == gt
@@ -90,8 +94,12 @@ def main():
     cost = sum((p.get("_meta", {}).get("cost_usd") or 0) for p in predictions)
     latency = sum((p.get("_meta", {}).get("latency_s") or 0) for p in predictions)
 
+    from collections import Counter as _Counter
+    provider_counts = _Counter(p.get("_meta", {}).get("provider") for p in predictions)
     metrics = [
         {"metrik": "frame evaluated", "nilai": n},
+        {"metrik": "frame via openrouter", "nilai": provider_counts.get("openrouter", 0)},
+        {"metrik": "frame via ollama", "nilai": provider_counts.get("ollama", 0)},
         {"metrik": "akurasi players_visible (exact)", "nilai": round(exact / n, 4)},
         {"metrik": "akurasi players_visible (±1)", "nilai": round(tol1 / n, 4)},
         {"metrik": "valid JSON rate", "nilai": round(parse_ok / n, 4)},

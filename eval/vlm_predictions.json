@@ -112,5 +112,1984 @@
     "_gt_players": 9,
     "_ok_exact": true,
     "_ok_tol1": true
+  },
+  {
+    "scene": "Basketball game, yellow team attacking near key",
+    "phase": "attack",
+    "players_visible": 9,
+    "ball_visible": false,
+    "likely_event": "pass",
+    "confidence": 0.6,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2942,
+      "cost_usd": 0,
+      "latency_s": 16.9
+    },
+    "_frame": "000009.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "In the image, there are several players on the basketball court, all dressed in their team uniforms. The players are spr",
+    "phase": null,
+    "players_visible": null,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.0,
+    "parse_error": true,
+    "raw": "In the image, there are several players on the basketball court, all dressed in their team uniforms. The players are spread across the court, with some closer to the foreground and others further in the background. The basketball court is filled with energy and excitement, as the players are actively engaged in the game. The scene captures the intensity and competitive spirit of a basketball match, with the players showcasing their skills and teamwork.\n\nThe image also includes a scoreboard, which is likely displaying the game's progress and statistics. The scoreboard is situated near the center of the court, providing a clear view of the ongoing match for the players and spectators alike.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 877,
+      "cost_usd": 0.0,
+      "latency_s": 4.122
+    },
+    "_frame": "000017.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball game in progress, players positioning on court.",
+    "phase": "attack",
+    "players_visible": 10,
+    "ball_visible": false,
+    "likely_event": "dribble",
+    "confidence": 0.75,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 3261,
+      "cost_usd": 0,
+      "latency_s": 16.483
+    },
+    "_frame": "000025.jpg",
+    "_gt_players": 10,
+    "_ok_exact": true,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at lea",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at least 12 players visible, some of them wearing uniforms and others in casual clothes. The players are spread across the court, with some closer to the foreground and others further back. The basketball hoop is located near the center of the court, and the players are positioned around it, ready to make their moves. The scene captures the excitement and intensity of the game, with the players' focus and determination evident in their expressions and body language.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 858,
+      "cost_usd": 0.0,
+      "latency_s": 3.809
+    },
+    "_frame": "000033.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Pertandingan basket, pemain dribble bola saat fase serangan.",
+    "phase": "attack",
+    "players_visible": 7,
+    "ball_visible": true,
+    "likely_event": "dribble",
+    "confidence": 0.9,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 3225,
+      "cost_usd": 0,
+      "latency_s": 16.244
+    },
+    "_frame": "000041.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "In the image, there are several players on the basketball court, engaged in a game. A player in a yellow jersey is dribb",
+    "phase": null,
+    "players_visible": null,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.0,
+    "parse_error": true,
+    "raw": "In the image, there are several players on the basketball court, engaged in a game. A player in a yellow jersey is dribbling the ball, while another player in a blue jersey is running towards the basket. A player in a white jersey is also running towards the basket. The players are positioned at various locations on the court, with some closer to the foreground and others further back. The scene captures the intensity and action of a basketball game, with players actively participating in the match.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 846,
+      "cost_usd": 0.0,
+      "latency_s": 3.496
+    },
+    "_frame": "000049.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball match in progress at Women's Asia Cup 2019",
+    "phase": "attack",
+    "players_visible": 10,
+    "ball_visible": true,
+    "likely_event": "dribble",
+    "confidence": 0.9,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 4829,
+      "cost_usd": 0,
+      "latency_s": 33.969
+    },
+    "_frame": "000057.jpg",
+    "_gt_players": 10,
+    "_ok_exact": true,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at lea",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at least 12 players visible, some of whom are wearing uniforms. The players are spread across the court, with some closer to the foreground and others further back. The basketball hoop is located near the center of the court, and the players are positioned around it, ready to make their moves. The scene captures the excitement and intensity of the game, with the players' focus and determination evident in their expressions and body language.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 854,
+      "cost_usd": 0.0,
+      "latency_s": 3.702
+    },
+    "_frame": "000065.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball match in progress with players on court",
+    "phase": "attack",
+    "players_visible": 8,
+    "ball_visible": false,
+    "likely_event": "dribble",
+    "confidence": 0.7,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2396,
+      "cost_usd": 0,
+      "latency_s": 10.982
+    },
+    "_frame": "000073.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at lea",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at least 12 players visible, some of whom are wearing uniforms, while others are dressed in casual clothes. The players are spread across the court, with some closer to the foreground and others further back. The basketball hoop is located near the center of the court, and the players are positioned around it, ready to make their moves. The scene captures the excitement and intensity of the game, with the players' focus and determination evident in their expressions and body language.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 862,
+      "cost_usd": 0.0,
+      "latency_s": 3.838
+    },
+    "_frame": "000081.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball match, blue team player dribbling ball on court",
+    "phase": "attack",
+    "players_visible": 8,
+    "ball_visible": true,
+    "likely_event": "dribble",
+    "confidence": 0.9,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2045,
+      "cost_usd": 0,
+      "latency_s": 7.038
+    },
+    "_frame": "000089.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at lea",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at least 12 players visible, some of them wearing uniforms and others in casual clothes. The players are spread across the court, with some closer to the foreground and others further back. The basketball hoop is located near the center of the court, and the players are positioned around it, ready to make their moves. The scene captures the excitement and intensity of the game, with the players' focus and determination evident in their expressions and body language.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 858,
+      "cost_usd": 0.0,
+      "latency_s": 3.785
+    },
+    "_frame": "000097.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball match, blue team in possession near the basket",
+    "phase": "attack",
+    "players_visible": 7,
+    "ball_visible": true,
+    "likely_event": "pass",
+    "confidence": 0.75,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 3287,
+      "cost_usd": 0,
+      "latency_s": 17.332
+    },
+    "_frame": "000105.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively participating in the match. There are ",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively participating in the match. There are at least 12 players visible, some of them wearing uniforms and others in casual clothes. The players are spread across the court, with some closer to the foreground and others further in the background. The basketball hoop is located near the center of the court, and the players are engaged in various actions, such as running, jumping, and shooting the ball. The scene captures the excitement and intensity of the game, with the players showcasing their skills and teamwork.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 860,
+      "cost_usd": 0.0,
+      "latency_s": 3.811
+    },
+    "_frame": "000113.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball game in progress, player dribbling near the paint.",
+    "phase": "attack",
+    "players_visible": 9,
+    "ball_visible": true,
+    "likely_event": "dribble",
+    "confidence": 0.95,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2217,
+      "cost_usd": 0,
+      "latency_s": 9.327
+    },
+    "_frame": "000121.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at lea",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at least 12 players visible, some of whom are wearing uniforms. The players are positioned in various areas of the court, with some closer to the foreground and others further back. The basketball hoop is located near the center of the court, and the players are focused on the game, showcasing their skills and teamwork.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 832,
+      "cost_usd": 0.0,
+      "latency_s": 3.235
+    },
+    "_frame": "000129.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Pertandingan basket wanita berlangsung di lapangan indoor",
+    "phase": "transition",
+    "players_visible": 9,
+    "ball_visible": false,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 3168,
+      "cost_usd": 0,
+      "latency_s": 16.33
+    },
+    "_frame": "000137.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at lea",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at least 12 players visible, some of whom are wearing uniforms. The players are spread across the court, with some closer to the foreground and others further back. The basketball hoop is located near the center of the court, and the players are positioned around it, ready to make their moves. The scene captures the excitement and intensity of the game, with the players focused on their performance and the outcome of the match.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 853,
+      "cost_usd": 0.0,
+      "latency_s": 3.72
+    },
+    "_frame": "000145.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Tim serang mengawal bola di setengah lapangan lawan",
+    "phase": "attack",
+    "players_visible": 8,
+    "ball_visible": false,
+    "likely_event": "dribble",
+    "confidence": 0.7,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2991,
+      "cost_usd": 0,
+      "latency_s": 15.661
+    },
+    "_frame": "000153.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at lea",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at least 12 players visible, some of whom are wearing uniforms. The players are spread across the court, with some closer to the foreground and others further back. The basketball hoop is located near the center of the court, and the players are positioned around it, ready to make their moves. The scene captures the excitement and intensity of the game, with the players focused on their performance and the outcome of the match.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 853,
+      "cost_usd": 0.0,
+      "latency_s": 3.651
+    },
+    "_frame": "000161.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Serang tim biru di dekat keranjang basket",
+    "phase": "attack",
+    "players_visible": 10,
+    "ball_visible": false,
+    "likely_event": "pass",
+    "confidence": 0.5,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 3856,
+      "cost_usd": 0,
+      "latency_s": 24.085
+    },
+    "_frame": "000169.jpg",
+    "_gt_players": 10,
+    "_ok_exact": true,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at lea",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at least 12 players visible, some of whom are wearing uniforms. The players are spread across the court, with some closer to the foreground and others further back. The basketball hoop is located near the center of the court, and the players are positioned around it, ready to make their moves. The scene captures the excitement and intensity of the game, with the players' focus and determination evident in their expressions and body language.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 854,
+      "cost_usd": 0.0,
+      "latency_s": 3.91
+    },
+    "_frame": "000177.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball game between yellow and blue teams",
+    "phase": "attack",
+    "players_visible": 10,
+    "ball_visible": true,
+    "likely_event": "shot",
+    "confidence": 0.8,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2998,
+      "cost_usd": 0,
+      "latency_s": 16.743
+    },
+    "_frame": "000185.jpg",
+    "_gt_players": 10,
+    "_ok_exact": true,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court and spectators in the stands. There are at leas",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court and spectators in the stands. There are at least 12 players visible, some of them wearing uniforms and others in casual clothes. The players are spread across the court, with some closer to the foreground and others further back. The spectators are seated in the stands, watching the game intently. The scene captures the excitement and energy of the basketball game, with the players and the audience engaged in the sport.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 843,
+      "cost_usd": 0.0,
+      "latency_s": 3.472
+    },
+    "_frame": "000193.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball game, yellow team on offense near paint",
+    "phase": "attack",
+    "players_visible": 10,
+    "ball_visible": false,
+    "likely_event": "none",
+    "confidence": 0.6,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 3985,
+      "cost_usd": 0,
+      "latency_s": 25.119
+    },
+    "_frame": "000201.jpg",
+    "_gt_players": 10,
+    "_ok_exact": true,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at lea",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at least 12 players visible, some of them wearing yellow jerseys. The basketball court is well-maintained, and the players are positioned in various areas of the court, indicating an ongoing game. The players are likely focused on the game, as they are all looking in the same direction, possibly following the ball's movement or anticipating the next play.\n\nThe image also contains text that reads \"FBA\", \"TENCENT\", and \"WOMEN'S CUP 2019\", which could be related to the event or the teams participating in the game.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 885,
+      "cost_usd": 0.0,
+      "latency_s": 4.338
+    },
+    "_frame": "000209.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Pertandingan basket berlangsung, atlet berlari di lapangan",
+    "phase": "transition",
+    "players_visible": 7,
+    "ball_visible": false,
+    "likely_event": "dribble",
+    "confidence": 0.5,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2994,
+      "cost_usd": 0,
+      "latency_s": 15.912
+    },
+    "_frame": "000217.jpg",
+    "_gt_players": 8,
+    "_ok_exact": false,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at lea",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at least 12 players visible, some of them wearing uniforms and others in casual clothes. The players are spread across the court, with some closer to the foreground and others further back. The basketball hoop is located near the center of the court, and the players are positioned around it, ready to make their moves. The scene captures the excitement and intensity of the game, with the players' focus and determination evident in their expressions and body language.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 858,
+      "cost_usd": 0.0,
+      "latency_s": 3.741
+    },
+    "_frame": "000225.jpg",
+    "_gt_players": 8,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Blue team player dribbling ball during attack",
+    "phase": "attack",
+    "players_visible": 9,
+    "ball_visible": true,
+    "likely_event": "dribble",
+    "confidence": 0.85,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2227,
+      "cost_usd": 0,
+      "latency_s": 10.391
+    },
+    "_frame": "000233.jpg",
+    "_gt_players": 9,
+    "_ok_exact": true,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players wearing uniforms on the court. There are at least 12 players",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players wearing uniforms on the court. There are at least 12 players visible, some of them actively engaged in the game, while others are positioned around the court. The players are spread across the court, with some closer to the foreground and others further back. The basketball hoop is located near the center of the court, and the players are positioned around it, ready to make their moves. The scene captures the excitement and intensity of the game, with the players fully immersed in the sport.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 855,
+      "cost_usd": 0.0,
+      "latency_s": 3.699
+    },
+    "_frame": "000241.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Women's basketball match, offensive possession",
+    "phase": "attack",
+    "players_visible": 10,
+    "ball_visible": true,
+    "likely_event": "dribble",
+    "confidence": 0.85,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 3039,
+      "cost_usd": 0,
+      "latency_s": 17.533
+    },
+    "_frame": "000249.jpg",
+    "_gt_players": 10,
+    "_ok_exact": true,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "The image shows a group of basketball players on the court, with some of them wearing yellow uniforms. There are at leas",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a group of basketball players on the court, with some of them wearing yellow uniforms. There are at least 12 players visible, with some positioned closer to the foreground and others further back. The players are engaged in a game, with one player holding a basketball and possibly preparing to shoot. The scene captures the intensity and excitement of the basketball game, with the players focused on their performance and the outcome of the match.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 834,
+      "cost_usd": 0.0,
+      "latency_s": 3.285
+    },
+    "_frame": "000257.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Women's basketball match, players positioning during play",
+    "phase": "attack",
+    "players_visible": 9,
+    "ball_visible": false,
+    "likely_event": "pass",
+    "confidence": 0.7,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2779,
+      "cost_usd": 0,
+      "latency_s": 16.974
+    },
+    "_frame": "000265.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "In the image, a group of basketball players are actively engaged in a game on a basketball court. There are at least 12 ",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "In the image, a group of basketball players are actively engaged in a game on a basketball court. There are at least 12 players visible, with some of them wearing yellow jerseys. The players are spread across the court, with some closer to the foreground and others further in the background. A sports ball can be seen in the middle of the court, indicating that the game is in progress. The players are focused on the game, showcasing their skills and teamwork.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 840,
+      "cost_usd": 0.0,
+      "latency_s": 3.384
+    },
+    "_frame": "000273.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball match, players positioning on court during offense",
+    "phase": "attack",
+    "players_visible": 9,
+    "ball_visible": false,
+    "likely_event": "pass",
+    "confidence": 0.5,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2941,
+      "cost_usd": 0,
+      "latency_s": 16.196
+    },
+    "_frame": "000281.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at lea",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at least 12 players visible, some of whom are wearing yellow jerseys. The players are spread across the court, with some closer to the foreground and others further back. The basketball hoop is located near the center of the court, and the players are positioned around it, ready to make their moves. The scene captures the excitement and intensity of the game, with the players' focused expressions and the dynamic nature of the sport.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 854,
+      "cost_usd": 0.0,
+      "latency_s": 3.658
+    },
+    "_frame": "000289.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball game, players in offensive formation.",
+    "phase": "attack",
+    "players_visible": 9,
+    "ball_visible": false,
+    "likely_event": "pass",
+    "confidence": 0.4,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 5827,
+      "cost_usd": 0,
+      "latency_s": 36.854
+    },
+    "_frame": "000297.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "In the image, there are several players on the basketball court, some of whom are wearing yellow jerseys. One player is ",
+    "phase": null,
+    "players_visible": null,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.0,
+    "parse_error": true,
+    "raw": "In the image, there are several players on the basketball court, some of whom are wearing yellow jerseys. One player is holding a basketball, while others are actively participating in the game. The players are spread across the court, with some closer to the foreground and others further in the background. The scene captures the excitement and intensity of a basketball game, with players showcasing their skills and competing against each other.\n\nThe image also includes a scoreboard, which displays the current score and other relevant information about the game. The scoreboard is located in the upper right corner of the image, providing a clear view of the game's progress for the viewers.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 877,
+      "cost_usd": 0.0,
+      "latency_s": 4.131
+    },
+    "_frame": "000305.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball match, blue team attacking near center court",
+    "phase": "attack",
+    "players_visible": 8,
+    "ball_visible": false,
+    "likely_event": "dribble",
+    "confidence": 0.7,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2893,
+      "cost_usd": 0,
+      "latency_s": 15.731
+    },
+    "_frame": "000313.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at lea",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at least 12 players visible, some of whom are wearing uniforms. The players are spread across the court, with some closer to the foreground and others further back. The basketball hoop is located near the center of the court, and the players are positioned around it, ready to make their moves. The scene captures the excitement and intensity of the game, with the players focused on their performance and the outcome of the match.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 853,
+      "cost_usd": 0.0,
+      "latency_s": 3.667
+    },
+    "_frame": "000321.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball match in progress with players on court",
+    "phase": "transition",
+    "players_visible": 10,
+    "ball_visible": false,
+    "likely_event": "pass",
+    "confidence": 0.6,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2824,
+      "cost_usd": 0,
+      "latency_s": 14.929
+    },
+    "_frame": "000329.jpg",
+    "_gt_players": 10,
+    "_ok_exact": true,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "The image shows a group of people playing basketball on a court. There are at least 12 players visible, with some of the",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a group of people playing basketball on a court. There are at least 12 players visible, with some of them wearing uniforms. The players are spread across the court, with some closer to the foreground and others further in the background. The basketball hoop is located near the center of the court, and the players are actively engaged in the game, showcasing their skills and teamwork.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 825,
+      "cost_usd": 0.0,
+      "latency_s": 3.204
+    },
+    "_frame": "000337.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball match in progress with players spread on court",
+    "phase": "attack",
+    "players_visible": 8,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.7,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2846,
+      "cost_usd": 0,
+      "latency_s": 16.766
+    },
+    "_frame": "000345.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at lea",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at least 12 players visible, some of whom are wearing uniforms. The players are spread across the court, with some closer to the foreground and others further back. The basketball court is well-maintained, and the players are focused on the game, showcasing their skills and teamwork.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 827,
+      "cost_usd": 0.0,
+      "latency_s": 3.129
+    },
+    "_frame": "000353.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball game, blue team attacking half court",
+    "phase": "attack",
+    "players_visible": 8,
+    "ball_visible": true,
+    "likely_event": "dribble",
+    "confidence": 0.8,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 3659,
+      "cost_usd": 0,
+      "latency_s": 20.603
+    },
+    "_frame": "000361.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "In the image, there are several players on the basketball court, engaged in a game. A player in a yellow jersey is jumpi",
+    "phase": null,
+    "players_visible": null,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.0,
+    "parse_error": true,
+    "raw": "In the image, there are several players on the basketball court, engaged in a game. A player in a yellow jersey is jumping up in the air, possibly celebrating a successful play. The court is filled with players in various positions, some of whom are wearing blue jerseys. The basketball hoop is located near the center of the court, and the players are spread out, with some closer to the hoop and others further away. The scene captures the excitement and intensity of a competitive basketball game.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 846,
+      "cost_usd": 0.0,
+      "latency_s": 3.492
+    },
+    "_frame": "000369.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball match, blue team advancing ball",
+    "phase": "attack",
+    "players_visible": 10,
+    "ball_visible": true,
+    "likely_event": "dribble",
+    "confidence": 0.9,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2520,
+      "cost_usd": 0,
+      "latency_s": 11.745
+    },
+    "_frame": "000377.jpg",
+    "_gt_players": 10,
+    "_ok_exact": true,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at lea",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at least 12 players visible, some of whom are wearing uniforms. A player is holding a basketball, while another player is holding a basketball net. The players are spread across the court, with some closer to the foreground and others further back. The scene captures the excitement and intensity of the game, with the players showcasing their skills and teamwork.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 838,
+      "cost_usd": 0.0,
+      "latency_s": 3.65
+    },
+    "_frame": "000385.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Pemain PHI dribble di sisi kanan lapangan",
+    "phase": "attack",
+    "players_visible": 10,
+    "ball_visible": true,
+    "likely_event": "dribble",
+    "confidence": 0.85,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2628,
+      "cost_usd": 0,
+      "latency_s": 11.135
+    },
+    "_frame": "000393.jpg",
+    "_gt_players": 10,
+    "_ok_exact": true,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at lea",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at least 12 players visible, some of whom are wearing uniforms. The players are spread across the court, with some closer to the foreground and others further back. A basketball hoop can be seen in the background, indicating that the game is being played in a basketball court. The players are focused on the game, and their positions on the court suggest that they are actively participating in the match.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 848,
+      "cost_usd": 0.0,
+      "latency_s": 3.605
+    },
+    "_frame": "000401.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball game, yellow team attacking in midcourt",
+    "phase": "attack",
+    "players_visible": 9,
+    "ball_visible": false,
+    "likely_event": "pass",
+    "confidence": 0.6,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 3170,
+      "cost_usd": 0,
+      "latency_s": 18.292
+    },
+    "_frame": "000409.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "In the image, there are several players on the basketball court, engaged in a game. A player in a yellow jersey is dribb",
+    "phase": null,
+    "players_visible": null,
+    "ball_visible": true,
+    "likely_event": "shot",
+    "confidence": 0.0,
+    "parse_error": true,
+    "raw": "In the image, there are several players on the basketball court, engaged in a game. A player in a yellow jersey is dribbling the ball, while another player in a blue jersey is attempting to block the shot. A player in a white jersey is also dribbling the ball, and another player in a black jersey is running towards the basket. The players are spread across the court, showcasing the dynamic nature of the game.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 834,
+      "cost_usd": 0.0,
+      "latency_s": 3.322
+    },
+    "_frame": "000417.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Pemain basket serang di area garis throw",
+    "phase": "attack",
+    "players_visible": 8,
+    "ball_visible": false,
+    "likely_event": "dribble",
+    "confidence": 0.75,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2965,
+      "cost_usd": 0,
+      "latency_s": 15.373
+    },
+    "_frame": "000425.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at lea",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at least 12 players visible, some of whom are wearing yellow jerseys. The players are spread across the court, with some closer to the foreground and others further back. A basketball hoop can be seen in the background, indicating that the game is being played in a basketball court. The players are focused on the game, and their positions on the court suggest that they are actively participating in the match.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 849,
+      "cost_usd": 0.0,
+      "latency_s": 3.843
+    },
+    "_frame": "000433.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Women's basketball match, offensive possession",
+    "phase": "attack",
+    "players_visible": 8,
+    "ball_visible": false,
+    "likely_event": "pass",
+    "confidence": 0.65,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2797,
+      "cost_usd": 0,
+      "latency_s": 16.557
+    },
+    "_frame": "000441.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "In the image, there are several players on the basketball court, some of whom are wearing uniforms. A player in a yellow",
+    "phase": null,
+    "players_visible": null,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.0,
+    "parse_error": true,
+    "raw": "In the image, there are several players on the basketball court, some of whom are wearing uniforms. A player in a yellow jersey is in the middle of the court, possibly preparing to shoot the ball. Other players are scattered around the court, some of them holding basketballs, while others are engaged in the game. The scene captures the excitement and action of a basketball game in progress.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 826,
+      "cost_usd": 0.0,
+      "latency_s": 3.574
+    },
+    "_frame": "000449.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball players contesting a shot near the hoop.",
+    "phase": "attack",
+    "players_visible": 10,
+    "ball_visible": true,
+    "likely_event": "shot",
+    "confidence": 0.85,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2421,
+      "cost_usd": 0,
+      "latency_s": 12.628
+    },
+    "_frame": "000457.jpg",
+    "_gt_players": 10,
+    "_ok_exact": true,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "In the image, there are several players on the basketball court, including a player in a yellow jersey and a player in a",
+    "phase": null,
+    "players_visible": null,
+    "ball_visible": true,
+    "likely_event": "shot",
+    "confidence": 0.0,
+    "parse_error": true,
+    "raw": "In the image, there are several players on the basketball court, including a player in a yellow jersey and a player in a blue jersey. The player in the yellow jersey is jumping up to make a shot, while the player in the blue jersey is also jumping up to block the shot.\n\nThere are also other players on the court, some of whom are standing in the background, and others are in the foreground. The players are positioned at various locations on the court, with some closer to the foreground and others further away.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 855,
+      "cost_usd": 0.0,
+      "latency_s": 3.685
+    },
+    "_frame": "000465.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball game, offensive setup with players positioning near the key.",
+    "phase": "attack",
+    "players_visible": 8,
+    "ball_visible": false,
+    "likely_event": "pass",
+    "confidence": 0.6,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 3116,
+      "cost_usd": 0,
+      "latency_s": 18.528
+    },
+    "_frame": "000473.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "In the image, a group of basketball players are actively engaged in a game on a basketball court. There are at least 12 ",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "In the image, a group of basketball players are actively engaged in a game on a basketball court. There are at least 12 players visible, with some of them wearing uniforms and others in casual clothes. The players are spread across the court, with some closer to the foreground and others further in the background. A basketball hoop can be seen in the scene, and a sports ball is also present on the court. The players are likely competing in a basketball game, showcasing their skills and teamwork.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 846,
+      "cost_usd": 0.0,
+      "latency_s": 3.564
+    },
+    "_frame": "000481.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball match, offensive play setup near the key",
+    "phase": "attack",
+    "players_visible": 9,
+    "ball_visible": false,
+    "likely_event": "pass",
+    "confidence": 0.7,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 3115,
+      "cost_usd": 0,
+      "latency_s": 18.195
+    },
+    "_frame": "000489.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at lea",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at least 12 players visible, some of whom are wearing uniforms. The players are spread across the court, with some closer to the foreground and others further back. A basketball hoop can be seen in the background, indicating that the game is being played in a basketball court. The players are likely competing against each other in a match, showcasing their skills and teamwork.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 842,
+      "cost_usd": 0.0,
+      "latency_s": 3.61
+    },
+    "_frame": "000497.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball match play with players in yellow and blue uniforms",
+    "phase": "attack",
+    "players_visible": 9,
+    "ball_visible": true,
+    "likely_event": "dribble",
+    "confidence": 0.9,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 3250,
+      "cost_usd": 0,
+      "latency_s": 25.276
+    },
+    "_frame": "000505.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "In the image, there are several players on the basketball court, engaged in a game. A player in a yellow jersey is in th",
+    "phase": null,
+    "players_visible": null,
+    "ball_visible": true,
+    "likely_event": "shot",
+    "confidence": 0.0,
+    "parse_error": true,
+    "raw": "In the image, there are several players on the basketball court, engaged in a game. A player in a yellow jersey is in the process of taking a shot, while another player in a blue jersey is attempting to block the shot. The game is being played in front of a crowd, and the players are focused on the game. The basketball court is well-maintained, and the players are wearing appropriate uniforms, indicating that they are part of a professional team.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 843,
+      "cost_usd": 0.0,
+      "latency_s": 3.825
+    },
+    "_frame": "000513.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball match between yellow and blue teams",
+    "phase": "attack",
+    "players_visible": 9,
+    "ball_visible": true,
+    "likely_event": "dribble",
+    "confidence": 0.85,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2201,
+      "cost_usd": 0,
+      "latency_s": 14.644
+    },
+    "_frame": "000521.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "In the image, there are several players on the basketball court, engaged in a game. The main focus is on the two teams, ",
+    "phase": null,
+    "players_visible": null,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.0,
+    "parse_error": true,
+    "raw": "In the image, there are several players on the basketball court, engaged in a game. The main focus is on the two teams, one wearing yellow jerseys and the other wearing blue jerseys. The players are actively participating in the game, with some players in the foreground and others in the background. The basketball court is well-equipped with a hoop and a scoreboard, indicating that this is a competitive match. The players are positioned throughout the court, showcasing their skills and teamwork as they compete against each other.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 849,
+      "cost_usd": 0.0,
+      "latency_s": 4.311
+    },
+    "_frame": "000529.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Pertandingan basket, pemain berposisi di lapangan",
+    "phase": "attack",
+    "players_visible": 10,
+    "ball_visible": false,
+    "likely_event": "none",
+    "confidence": 0.7,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 3116,
+      "cost_usd": 0,
+      "latency_s": 25.947
+    },
+    "_frame": "000537.jpg",
+    "_gt_players": 10,
+    "_ok_exact": true,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "In the image, there are several players on the basketball court, engaged in a game. A player in a yellow jersey is dribb",
+    "phase": null,
+    "players_visible": null,
+    "ball_visible": true,
+    "likely_event": "dribble",
+    "confidence": 0.0,
+    "parse_error": true,
+    "raw": "In the image, there are several players on the basketball court, engaged in a game. A player in a yellow jersey is dribbling the ball, while another player in a white jersey is attempting to block the dribble. A player in a blue jersey is also in the process of dribbling the ball. The players are spread across the court, with some closer to the foreground and others further in the background. The scene captures the intensity and action of a competitive basketball game.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 844,
+      "cost_usd": 0.0,
+      "latency_s": 3.811
+    },
+    "_frame": "000545.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball game, blue team driving to basket",
+    "phase": "attack",
+    "players_visible": 9,
+    "ball_visible": false,
+    "likely_event": "dribble",
+    "confidence": 0.8,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 3300,
+      "cost_usd": 0,
+      "latency_s": 19.648
+    },
+    "_frame": "000553.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at lea",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at least 12 players visible, some of whom are wearing uniforms. The basketball court is well-maintained, and the players are positioned throughout the court, with some closer to the foreground and others further back.\n\nThe image also contains text that reads \"Frisbee\", \"Women's Asia Cup 2019\", and \"Tissot\", which may be related to the event or the players' names.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 853,
+      "cost_usd": 0.0,
+      "latency_s": 3.757
+    },
+    "_frame": "000561.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Women's basketball game, player dribbling ball",
+    "phase": "attack",
+    "players_visible": 9,
+    "ball_visible": true,
+    "likely_event": "dribble",
+    "confidence": 0.9,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2605,
+      "cost_usd": 0,
+      "latency_s": 13.734
+    },
+    "_frame": "000569.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "In the image, a group of basketball players are actively engaged in a game on a basketball court. There are at least 12 ",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "In the image, a group of basketball players are actively engaged in a game on a basketball court. There are at least 12 players visible, with some positioned closer to the foreground and others further back. The players are spread across the court, with some closer to the center and others near the edges. The basketball hoop is located near the top left corner of the image. The players are in various stages of action, with some players holding basketballs and others in motion, possibly running or jumping to make a play. The scene captures the excitement and intensity of a competitive basketball game.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 864,
+      "cost_usd": 0.0,
+      "latency_s": 4.042
+    },
+    "_frame": "000577.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball game in progress during 3rd quarter",
+    "phase": "attack",
+    "players_visible": 10,
+    "ball_visible": false,
+    "likely_event": "none",
+    "confidence": 0.4,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 3729,
+      "cost_usd": 0,
+      "latency_s": 26.689
+    },
+    "_frame": "000585.jpg",
+    "_gt_players": 10,
+    "_ok_exact": true,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "In the image, a group of basketball players are actively engaged in a game on a basketball court. There are at least 12 ",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "In the image, a group of basketball players are actively engaged in a game on a basketball court. There are at least 12 players visible, with some positioned closer to the foreground and others further back. The players are spread across the court, with some closer to the center and others near the edges. The basketball hoop is located near the top left corner of the image. The players are in various stages of action, with some players in the process of shooting the ball, while others are running or waiting for the ball to come to them. The scene captures the excitement and intensity of a competitive basketball game.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 869,
+      "cost_usd": 0.0,
+      "latency_s": 4.094
+    },
+    "_frame": "000593.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Tim serang kuning di area paint",
+    "phase": "attack",
+    "players_visible": 9,
+    "ball_visible": true,
+    "likely_event": "dribble",
+    "confidence": 0.7,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 3775,
+      "cost_usd": 0,
+      "latency_s": 25.544
+    },
+    "_frame": "000601.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at lea",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at least 12 players visible, some of whom are wearing yellow jerseys. The basketball court is well-maintained, and the players are positioned throughout the court, with some closer to the foreground and others further back. The players are in various stages of the game, with some in the middle of offensive plays and others in defensive positions. The scene captures the excitement and intensity of the basketball game, with the players showcasing their skills and teamwork.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 859,
+      "cost_usd": 0.0,
+      "latency_s": 4.149
+    },
+    "_frame": "000609.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Player in yellow shoots basketball during live gameplay.",
+    "phase": "attack",
+    "players_visible": 9,
+    "ball_visible": true,
+    "likely_event": "shot",
+    "confidence": 0.95,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2704,
+      "cost_usd": 0,
+      "latency_s": 16.638
+    },
+    "_frame": "000617.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "In the image, there are several players on the basketball court, some of whom are wearing yellow jerseys. A player in a ",
+    "phase": null,
+    "players_visible": null,
+    "ball_visible": true,
+    "likely_event": "shot",
+    "confidence": 0.0,
+    "parse_error": true,
+    "raw": "In the image, there are several players on the basketball court, some of whom are wearing yellow jerseys. A player in a yellow jersey is dribbling the ball, while another player in a blue jersey is attempting to block the shot. A player in a white jersey is also in the process of blocking the shot. The players are positioned around the court, with some closer to the foreground and others further back. The scene captures the intensity and action of a basketball game, with players actively engaged in the match.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 850,
+      "cost_usd": 0.0,
+      "latency_s": 3.779
+    },
+    "_frame": "000625.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Serangan tim bergerak ke arah keranjang lawan",
+    "phase": "attack",
+    "players_visible": 9,
+    "ball_visible": false,
+    "likely_event": "dribble",
+    "confidence": 0.7,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2980,
+      "cost_usd": 0,
+      "latency_s": 16.367
+    },
+    "_frame": "000633.jpg",
+    "_gt_players": 9,
+    "_ok_exact": true,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "In the image, a group of basketball players are actively engaged in a game on a basketball court. There are at least 12 ",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "In the image, a group of basketball players are actively engaged in a game on a basketball court. There are at least 12 players visible, with some players positioned closer to the foreground and others further back. The players are wearing uniforms, indicating that they are part of a team participating in a basketball match. The players are spread across the court, with some players closer to the basket and others positioned further away. The scene captures the intensity and excitement of the game, showcasing the athleticism and skill of the players as they compete against each other.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 856,
+      "cost_usd": 0.0,
+      "latency_s": 3.732
+    },
+    "_frame": "000641.jpg",
+    "_gt_players": 9,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball game, yellow team advancing ball upcourt",
+    "phase": "attack",
+    "players_visible": 6,
+    "ball_visible": true,
+    "likely_event": "dribble",
+    "confidence": 0.9,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2321,
+      "cost_usd": 0,
+      "latency_s": 13.467
+    },
+    "_frame": "000649.jpg",
+    "_gt_players": 8,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at lea",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at least 12 players visible, some of them wearing yellow jerseys and others in blue. The players are spread across the court, with some closer to the foreground and others further back. The basketball court is well-maintained, and the players are focused on the game, showcasing their skills and teamwork.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 831,
+      "cost_usd": 0.0,
+      "latency_s": 3.493
+    },
+    "_frame": "000657.jpg",
+    "_gt_players": 8,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Laga basket wanita fase transisi serang cepat",
+    "phase": "transition",
+    "players_visible": 8,
+    "ball_visible": false,
+    "likely_event": "none",
+    "confidence": 0.6,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2912,
+      "cost_usd": 0,
+      "latency_s": 14.92
+    },
+    "_frame": "000665.jpg",
+    "_gt_players": 8,
+    "_ok_exact": true,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at lea",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at least 12 players visible, some of them wearing yellow jerseys. The players are spread across the court, with some closer to the foreground and others further back. The basketball court is well-maintained, and the players are focused on the game, showcasing the competitive nature of the sport.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 829,
+      "cost_usd": 0.0,
+      "latency_s": 3.204
+    },
+    "_frame": "000673.jpg",
+    "_gt_players": 8,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Fast break play with ball handler dribbling",
+    "phase": "transition",
+    "players_visible": 7,
+    "ball_visible": true,
+    "likely_event": "dribble",
+    "confidence": 0.9,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2712,
+      "cost_usd": 0,
+      "latency_s": 21.382
+    },
+    "_frame": "000681.jpg",
+    "_gt_players": 8,
+    "_ok_exact": false,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively participating in the match. There are ",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively participating in the match. There are at least 12 players visible, some of them running and others standing still. The players are spread across the court, with some closer to the foreground and others further in the background. The basketball court is well-maintained, and the players are wearing their uniforms, indicating that they are part of a competitive team. The scene captures the excitement and intensity of the game, showcasing the athleticism and skill of the players as they compete against each other.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 860,
+      "cost_usd": 0.0,
+      "latency_s": 3.846
+    },
+    "_frame": "000689.jpg",
+    "_gt_players": 9,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Women's basketball game, yellow team on offense",
+    "phase": "attack",
+    "players_visible": 9,
+    "ball_visible": true,
+    "likely_event": "dribble",
+    "confidence": 0.8,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2819,
+      "cost_usd": 0,
+      "latency_s": 16.882
+    },
+    "_frame": "000697.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at lea",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at least 12 players visible, some of them wearing uniforms and others in casual clothes. The players are spread across the court, with some closer to the foreground and others further back. The basketball hoop is located near the center of the court, and the players are positioned around it, ready to make their moves. The scene captures the excitement and intensity of the game, with the players' focus and determination evident in their expressions and body language.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 858,
+      "cost_usd": 0.0,
+      "latency_s": 3.928
+    },
+    "_frame": "000705.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Pemain basket berlari selama aksi pertandingan",
+    "phase": "transition",
+    "players_visible": 10,
+    "ball_visible": false,
+    "likely_event": "none",
+    "confidence": 0.3,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 3760,
+      "cost_usd": 0,
+      "latency_s": 24.212
+    },
+    "_frame": "000713.jpg",
+    "_gt_players": 10,
+    "_ok_exact": true,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "In the image, there are multiple players on the basketball court, engaged in a game. A player in a yellow jersey is jump",
+    "phase": null,
+    "players_visible": null,
+    "ball_visible": true,
+    "likely_event": "shot",
+    "confidence": 0.0,
+    "parse_error": true,
+    "raw": "In the image, there are multiple players on the basketball court, engaged in a game. A player in a yellow jersey is jumping up to make a shot, while another player in a blue jersey is running towards the basket. There are also players in white and black jerseys, as well as players in orange jerseys, spread across the court. The players are positioned at various locations on the court, some closer to the foreground and others further away, indicating an ongoing game with active competition.\n\nThe basketball court is well-equipped with benches placed around the perimeter, providing seating for players and spectators. The scene captures the excitement and intensity of a basketball game, with players showcasing their skills and competing against each other.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 891,
+      "cost_usd": 0.0,
+      "latency_s": 4.469
+    },
+    "_frame": "000721.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball match with players moving up the court",
+    "phase": "attack",
+    "players_visible": 9,
+    "ball_visible": true,
+    "likely_event": "dribble",
+    "confidence": 0.8,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2620,
+      "cost_usd": 0,
+      "latency_s": 15.86
+    },
+    "_frame": "000729.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court and spectators in the stands. There are at leas",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court and spectators in the stands. There are at least 12 players visible, some of them wearing yellow jerseys, and they are actively engaged in the game. The basketball court is filled with energy and excitement as the players compete against each other. The spectators are seated in the stands, watching the game unfold and cheering for their favorite teams. The image captures the essence of a thrilling basketball match, with the players and the audience fully immersed in the action.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 851,
+      "cost_usd": 0.0,
+      "latency_s": 3.619
+    },
+    "_frame": "000737.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Pertandingan basket, pemain berdekat keranjang.",
+    "phase": "attack",
+    "players_visible": 10,
+    "ball_visible": false,
+    "likely_event": "shot",
+    "confidence": 0.7,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2849,
+      "cost_usd": 0,
+      "latency_s": 18.195
+    },
+    "_frame": "000745.jpg",
+    "_gt_players": 10,
+    "_ok_exact": true,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at lea",
+    "phase": null,
+    "players_visible": 12,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.5,
+    "parse_error": false,
+    "raw": "The image shows a basketball game in progress, with players on the court actively engaged in the match. There are at least 12 players visible, some of whom are wearing uniforms. The players are spread across the court, with some closer to the foreground and others further back. A basketball hoop can be seen in the background, indicating that the game is being played in a basketball court. The players are likely competing against each other, showcasing their skills and teamwork to win the game.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 843,
+      "cost_usd": 0.0,
+      "latency_s": 3.491
+    },
+    "_frame": "000753.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Basketball players scrambling for rebound under basket",
+    "phase": "transition",
+    "players_visible": 10,
+    "ball_visible": false,
+    "likely_event": "none",
+    "confidence": 0.6,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 6004,
+      "cost_usd": 0,
+      "latency_s": 45.441
+    },
+    "_frame": "000761.jpg",
+    "_gt_players": 10,
+    "_ok_exact": true,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "In the image, there are several players on the basketball court, including a player in a yellow jersey and a player in a",
+    "phase": null,
+    "players_visible": null,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.0,
+    "parse_error": true,
+    "raw": "In the image, there are several players on the basketball court, including a player in a yellow jersey and a player in a black jersey. The player in the yellow jersey is positioned near the center of the court, while the player in the black jersey is closer to the right side of the court.\n\nThere are also a few spectators in the stands, watching the game. The spectators are seated in various positions, with some closer to the court and others further away. The scene captures the excitement and anticipation of the game as the players compete on the court.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 861,
+      "cost_usd": 0.0,
+      "latency_s": 3.917
+    },
+    "_frame": "000769.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Pemain basket berimpit di bawah ring saat pertandingan berlangsung",
+    "phase": "attack",
+    "players_visible": 9,
+    "ball_visible": false,
+    "likely_event": "none",
+    "confidence": 0.6,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 3065,
+      "cost_usd": 0,
+      "latency_s": 18.02
+    },
+    "_frame": "000777.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": true
+  },
+  {
+    "scene": "In the image, a group of basketball players are on the court, with some of them wearing uniforms. There are at least nin",
+    "phase": null,
+    "players_visible": null,
+    "ball_visible": true,
+    "likely_event": "none",
+    "confidence": 0.0,
+    "parse_error": true,
+    "raw": "In the image, a group of basketball players are on the court, with some of them wearing uniforms. There are at least nine players visible, with some positioned closer to the foreground and others further back. The players are engaged in a game, with one player holding a basketball and another player holding a basketball net. The players are spread across the court, with some closer to the foreground and others further back, indicating an ongoing game.",
+    "_meta": {
+      "provider": "ollama",
+      "model": "moondream",
+      "tokens": 835,
+      "cost_usd": 0.0,
+      "latency_s": 3.466
+    },
+    "_frame": "000785.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
+  },
+  {
+    "scene": "Pemain tim kuning mencoba lempar bola ke keranjang",
+    "phase": "attack",
+    "players_visible": 8,
+    "ball_visible": true,
+    "likely_event": "shot",
+    "confidence": 0.9,
+    "_meta": {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 2314,
+      "cost_usd": 0,
+      "latency_s": 11.971
+    },
+    "_frame": "000793.jpg",
+    "_gt_players": 10,
+    "_ok_exact": false,
+    "_ok_tol1": false
   }
 ]

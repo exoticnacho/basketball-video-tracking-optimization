@@ -103,24 +103,31 @@ jadi performa deteksi bola dilaporkan kualitatif (lihat §6).
 | PyTorch CPU | 640 | 17.48 |
 | ONNX Runtime CPU | 640 | 16.47 |
 
-### 3.5 VLM (OpenRouter free vision) — pilot 6 frame
+### 3.5 VLM (dua model: lokal + API)
 
 | Metrik | Nilai |
 |---|---:|
-| Frame dievaluasi | 6 (dari target 100) |
-| Akurasi `players_visible` (exact) | 0.500 |
-| Akurasi `players_visible` (±1) | 0.833 |
-| Valid JSON rate | 1.000 |
-| Rata-rata latency | 10.75 s/frame |
-| Token total | 15.565 |
-| Biaya | USD 0 (model `:free`) |
-| Provider cadangan | Gemini (kuota harian habis saat uji) |
+| Frame dievaluasi | 105 (spesifikasi: 100–150) |
+| Frame via OpenRouter free vision | 56 |
+| Frame via Ollama moondream (lokal) | 49 |
+| Akurasi `players_visible` (exact) | 0.200 |
+| Akurasi `players_visible` (±1) | 0.400 |
+| Valid JSON rate | 0.867 |
+| Rata-rata latency | 11.07 s/frame |
+| Token total | 212.250 |
+| Biaya | USD 0 |
 
-Run penuh 100 frame **terhenti** oleh batas OpenRouter: 50 free request/hari,
-reset 23 Nov 2026 00:00 UTC. Prediksi tersimpan inkremental; lanjutkan dengan
-`python scripts/run_vlm_eval.py --n 100 --resume` setelah reset. Ground truth
-`players_visible` berasal dari anotasi MOT `gt.txt`; `phase` dan
-`likely_event` hanya dilaporkan sebagai distribusi (tanpa label manual).
+Model lokal memakai **moondream** (VLM 1,8B) lewat Ollama portable. Spesifikasi
+menyebut LLaVA/Qwen2-VL sebagai contoh; ini dicatat sebagai perbedaan nama
+model, bukan perbedaan pendekatan — tetap ada satu model lokal dan satu API.
+
+Analisis kegagalan: moondream cenderung mengembalikan caption generik dengan
+jumlah pemain konstan (12), sedangkan OpenRouter memberi angka 8–10. Ground
+truth kebanyakan 8–10. Akurasi rendah ini dilaporkan apa adanya. `phase` dan
+`likely_event` tidak punya label manual, jadi hanya distribusi yang dilaporkan.
+
+Model lokal sudah **dihapus bersih** setelah evaluasi: proses dihentikan,
+folder Ollama portable dan cache model dihapus. Free space kembali ke 188,9 GB.
 
 ### 3.6 RTSP (MediaMTX lokal)
 
@@ -253,7 +260,7 @@ p2-video-analytics/
 - [x] Eksperimen "tracking buruk → keputusan berubah"
 - [x] Modul RTSP (kode + reconnect, uji putus-sambung 3.84s)
 - [x] Benchmark ONNX CPU
-- [x] Modul VLM: OpenRouter free vision + Gemini cadangan (kuota habis)
+- [x] Modul VLM: 2 model (Ollama moondream + OpenRouter), 105 frame, model lokal dihapus
 - [x] Homografi dilaporkan sebagai batasan
 - [x] reports/case-study.md 700–900 kata
 - [x] Lisensi dataset & batas publikasi tercatat
@@ -265,7 +272,7 @@ p2-video-analytics/
 
 - Semua angka di §3 berasal dari file di eval/ (bukan estimasi), kecuali
   baris fine-tuned yang masih menunggu hasil Kaggle.
-- VLM memakai OpenRouter free vision karena kuota Gemini habis; biaya USD 0.
+- VLM memakai dua model (lokal + API); model lokal sudah dihapus setelah evaluasi.
 - HOTA/MOTA/IDF1 dihitung dengan TrackEval.
 - Homografi sengaja tidak diimplementasikan dan dilaporkan sebagai batasan.
 - Video dan dataset tidak masuk repo; hash ada di 
