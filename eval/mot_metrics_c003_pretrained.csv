@@ -1,0 +1,3 @@
+tag,sequence,model,tracker,frames,HOTA,MOTA,IDF1,IDSW,IDSW_per_1000_frames
+c003_pretrained,v_-6Os86HzwCs_c003,yolov8n.pt,bytetrack,403,0.4212,-0.1947,0.3346,57,141.44
+c003_pretrained,v_-6Os86HzwCs_c003,yolov8n.pt,sort,403,0.3361,-0.3196,0.2502,72,178.66

@@ -82,12 +82,37 @@ Notebook fine-tune: `kaggle/finetune.ipynb`; dataset training: `zilong8/sportsmo
 Catatan: SportsMOT hanya melabeli pemain (kelas `player`). Bola tidak ada di GT,
 jadi performa deteksi bola dilaporkan kualitatif (lihat §6).
 
-### 3.2 Tracking
+### 3.2 Tracking — pengaruh detector fine-tuned
 
-| Tracker | MOTA | IDF1 | HOTA | ID switch / 1000 frame |
-|---|---:|---:|---:|---:|
-| ByteTrack | -0.098 | 0.211 | 0.286 | 185.5 |
-| SORT (baseline) | -0.204 | 0.148 | 0.229 | 224.2 |
+Detector adalah bottleneck tracking. Kami evaluasi ulang ByteTrack dan SORT
+dengan detector fine-tuned, lalu menguji generalisasinya pada sequence yang
+**tidak dipakai saat fine-tune** (`v_-6Os86HzwCs_c003`, 403 frame).
+
+**Sequence latih (`v_-6Os86HzwCs_c001`, 825 frame):**
+
+| Detector | Tracker | MOTA | IDF1 | HOTA | IDSW/1000f |
+|---|---|---:|---:|---:|---:|
+| Pretrained | ByteTrack | -0.098 | 0.211 | 0.286 | 185.5 |
+| Pretrained | SORT | -0.204 | 0.148 | 0.229 | 224.2 |
+| **Fine-tuned** | **ByteTrack** | **0.946** | **0.737** | **0.776** | **31.5** |
+| Fine-tuned | SORT | 0.936 | 0.524 | 0.595 | 60.6 |
+
+**Sequence held-out (`v_-6Os86HzwCs_c003`, 403 frame):**
+
+| Detector | Tracker | MOTA | IDF1 | HOTA | IDSW/1000f |
+|---|---|---:|---:|---:|---:|
+| Pretrained | ByteTrack | -0.195 | 0.335 | 0.421 | 141.4 |
+| Pretrained | SORT | -0.320 | 0.250 | 0.336 | 178.7 |
+| **Fine-tuned** | **ByteTrack** | **0.917** | **0.718** | **0.778** | **57.1** |
+| Fine-tuned | SORT | 0.910 | 0.657 | 0.728 | 76.9 |
+
+Kesimpulan: perbaikan deteksi merambat langsung ke tracking, dan efeknya
+**bertahan di sequence yang tidak pernah dilihat saat fine-tune**. MOTA
+ByteTrack naik dari −0.098 menjadi 0.946 (latih) dan dari −0.195 menjadi
+0.917 (held-out). Ini adalah bukti generalisasi, bukan sekadar adaptasi adegan.
+
+Sumber: `eval/mot_metrics.csv`, `eval/mot_metrics_finetuned.csv`,
+`eval/mot_metrics_c003_pretrained.csv`, `eval/mot_metrics_c003_finetuned.csv`.
 
 ### 3.3 Optimasi OR-Tools (12 pemain / 9 venue, sintetis)
 

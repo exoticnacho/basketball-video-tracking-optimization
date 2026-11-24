@@ -56,9 +56,9 @@ def track_video(path, model_name=None, conf=None, target_fps=None, tiled=False):
     _reset(model)
 
 
-def track_frames(frames, conf=0.25):
+def track_frames(frames, conf=0.25, model_path=None):
     """Tracking dari generator frame (untuk sumber non-file). Memakai ByteTrack."""
-    model = load_model("yolov8n.pt")
+    model = load_model(model_path or "yolov8n.pt")
     _reset(model)
     for frame_idx, frame in frames:
         results = model.track(frame, persist=True, tracker="bytetrack.yaml", conf=conf, verbose=False)[0]
