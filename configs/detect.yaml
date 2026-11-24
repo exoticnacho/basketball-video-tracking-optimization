@@ -3,9 +3,9 @@ model: yolov8n.pt
 inference_img_size: 1280
 conf_threshold: 0.25
 # Bola jauh lebih kecil dari pemain; ambang terpisah supaya tidak hilang.
-ball_conf_threshold: 0.01
+ball_conf_threshold: 0.005
 # Minimum panjang track bola sebelum dipakai untuk event possession.
-min_ball_track_frames: 3
+min_ball_track_frames: 5
 iou_threshold: 0.45
 classes:
   0: person

@@ -193,7 +193,7 @@ def degraded(events, seed=7):
 
 
 def main():
-    events = load_events(7)  # session dengan event possession terbaru
+    events = load_events(8)  # session dengan event possession terbaru
     fatigue = player_fatigue(events)
     zones, coords = zone_venues(events)
     dist = distance_matrix(zones, coords)

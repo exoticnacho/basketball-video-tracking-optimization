@@ -175,14 +175,14 @@ folder Ollama portable dan cache model dihapus. Free space kembali ke 188,9 GB.
 |---|---:|---:|
 | <6 | 0 | 0 |
 | 6–11 | 0 | 0 |
-| 12–19 | 18 | 0.027 |
-| ≥20 | 73 | 0.038 |
-| **Frame tanpa bola** | **49 (47.1%)** | — |
+| 12–19 | 33 | 0.038 |
+| ≥20 | 121 | 0.047 |
+| **Frame tanpa bola** | **26 (25.0%)** | — |
 
 Sebelum perbaikan: hanya 1 deteksi dan 103/104 frame tanpa bola (99.0%).
 Setelah ambang confidence terpisah untuk bola (0.01) dan pelacakan bola
-nearest-neighbor lintas frame, deteksi naik jadi 91 deteksi dan event
-`possession` akhirnya terbentuk: **29 event** pada sesi `ball_fix2`.
+nearest-neighbor lintas frame, deteksi naik jadi 154 deteksi dan event
+`possession` terbentuk: **47 event** pada sesi `ball_final`.
 Kedua angka sengaja ditampilkan sebagai bukti perbaikan.
 
 ### 3.8 ID switch — contoh dan penyebab
@@ -251,7 +251,7 @@ Dua level uji:
 | Kondisi | Scheduling objektif | VRP objektif |
 |---|---:|---:|
 | Baseline | 5576 | 3547 |
-| Degraded (drop 30% + ID acak) | 4256 | 3135 |
+| Degraded (drop 30% + ID acak) | 5076 | 3331 |
 
 Kedua keputusan berubah secara material. Sumber: `eval/optimizer_sensitivity.csv`.
 

@@ -1,3 +1,3 @@
 kondisi,scheduling_obj,vrp_obj,n_player,n_zona
-baseline,5576,3547,115,8
-degraded (drop 30% + ID acak),4256,3135,151,8
+baseline,5576,3547,117,8
+degraded (drop 30% + ID acak),5076,3331,148,8
